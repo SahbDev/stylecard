@@ -5979,7 +5979,7 @@ body.tour-active {
         }
       }
       const ocupadas=new Set(),refs=blocos.map(()=>null);
-      const candidatos=originais_.map(o=>({origem:o,atual:o.base}));
+      const candidatos=originais_.filter(o=>o.meta).map(o=>({origem:o,atual:o.base}));
       anteriores.forEach(x=>{
         const idx=candidatos.findIndex(c=>c.origem===x.origem);
         if(idx>=0)candidatos[idx]=x;
@@ -5988,7 +5988,7 @@ body.tour-active {
         const propostas=new Map();
         blocos.forEach((b,i)=>{
           if(refs[i])return;
-          const opcoes=candidatos.filter(x=>!ocupadas.has(x.origem)&&teste(x.atual,b));
+          const opcoes=candidatos.filter(x=>!ocupadas.has(x.origem)&&(teste(x.atual,b)||teste(x.origem.base,b)));
           if(opcoes.length===1){
             const o=opcoes[0].origem;
             propostas.set(o,propostas.has(o)?null:i);
@@ -6045,16 +6045,24 @@ body.tour-active {
       if(!blocos.length)return alerta(t('errNoGen'));
       if(!originais_.length){out.value=montarTexto_(blocos.sort((a,b)=>indiceCategoria_(a.botao)-indiceCategoria_(b.botao)));return alerta('Ordem atualizada. Para memorizar, gere o notecard pela lista original do avatar.');}
       rastrear_(blocos);
-      const dados=trilha_.map(({origem,atual})=>({b:{...atual},meta:origem&&origem.meta,c:identificarEdicao_(origem,atual)}));
-      const semVinculo=dados.filter(d=>!d.meta);
-      if(semVinculo.length){
-        return alerta('Não foi possível identificar com segurança '+semVinculo.length+' bloco(s). Mantenha o nome original ao mover blocos. Renomeie cada produto no próprio campo. Nada foi gravado.');
-      }
-      const correcoes=dados.map(d=>d.c).filter(Boolean);
       const perfil=activeProfileID;
       savingCorrectionsNow=true;out.readOnly=true;
+      try {
+        if(trilha_.some(x=>!x.origem||!x.origem.meta)) {
+          const continuar=await resolverVinculos_();
+          if(!continuar||activeProfileID!==perfil)return;
+        }
+      } finally {savingCorrectionsNow=false;out.readOnly=false;}
+      const dados=trilha_.map(({origem,atual})=>({b:{...atual},meta:origem&&origem.meta,c:identificarEdicao_(origem,atual)}));
+      const semVinculo=dados.filter(d=>!d.meta);
+      const correcoes=dados.map(d=>d.c).filter(Boolean);
+      const invalidos=dados.filter(d=>d.b.slurl&&!/^(?:https?|secondlife|hop):\/\/[^\s<>"\\]+$/i.test(d.b.slurl)&&!/^N[\\/]A$/i.test(d.b.slurl));
+      if(invalidos.length){
+        return alerta('Confira o campo SLURL destes produtos: '+invalidos.map(d=>d.b.produto+' ('+d.b.slurl+')').join('; ')+'. Use uma URL, N\\A ou deixe vazio. Suas edições foram mantidas.');
+      }
+      savingCorrectionsNow=true;out.readOnly=true;
       try{
-        let resposta={preferencias:[],lojas:[],avisos:[]};
+        let resposta={salvas:0,preferencias:[],lojas:[],avisos:[]};
         if(correcoes.length){
           resposta=await callApi('registrarPreferenciasEdicao',{correcoes:correcoes});
           if(!resposta||resposta.perfil!==perfil||resposta.salvas!==correcoes.length)throw new Error('SHOK: A gravação não foi confirmada. Confira a base.');
@@ -6074,8 +6082,12 @@ body.tour-active {
         }
         saida.sort((a,b)=>indiceCategoria_(a.b.botao)-indiceCategoria_(b.b.botao));
         atualizarContadorIgnorados_();
+        const usados=new Set(dados.filter(d=>d.meta).map(d=>d.meta.linhaOriginal));
+        const pendentes=originais_.filter(o=>o.meta&&!usados.has(o.meta.linhaOriginal));
         definirSaida_(saida.map(d=>d.b),saida.map(d=>d.meta));
-        if(correcoes.length)mostrarResumoProcessamento_({regrasAprendidas:correcoes,lojasSalvas:resposta.lojas,avisos:resposta.avisos},
+        originais_.push(...pendentes);
+        if(semVinculo.length)resposta.avisos.push(semVinculo.length+' bloco(s) mantidos no Stylecard sem memorizar por falta de vínculo.');
+        if(correcoes.length||semVinculo.length)mostrarResumoProcessamento_({regrasAprendidas:correcoes,lojasSalvas:resposta.lojas,avisos:resposta.avisos},
           {titulo:'Correções memorizadas',intro:resposta.salvas+' edição(ões) salvas no perfil '+profileConfigs[perfil].name+'.',
             mostrarEstatisticas:false,incluirIgnorados:false});
       }catch(error){alerta(traduzirErroApi(error));}
@@ -6094,6 +6106,29 @@ body.tour-active {
         document.getElementById('saveCorrectionsBtn').textContent='Confirmar';
         abrirModal('modalLearnCorrections');
       });
+    }
+    async function resolverVinculos_(){
+      const pendentes=trilha_.filter(x=>!x.origem||!x.origem.meta);
+      const ocupados=new Set(trilha_.filter(x=>x.origem&&x.origem.meta).map(x=>x.origem));
+      const livres=originais_.filter(o=>o.meta&&!ocupados.has(o));
+      const promessa=confirmarNoSite_('Associe os produtos abaixo aos originais, se desejar. Você também pode continuar sem memorizar os blocos não associados. As demais correções serão salvas.');
+      const dialog=document.getElementById('modalLearnCorrections');
+      dialog.querySelector('h3').textContent='Revisar produtos';
+      document.getElementById('saveCorrectionsBtn').textContent='Continuar e salvar';
+      const lista=document.getElementById('learnCorrectionsList');
+      const campos=pendentes.map(x=>{
+        const card=document.createElement('div');card.className='ignored-card';
+        const nome=document.createElement('div');nome.className='ignored-product';nome.textContent=x.atual.produto+' — '+x.atual.loja;
+        const select=document.createElement('select');select.style.width='100%';select.setAttribute('aria-label','Produto original de '+x.atual.produto);
+        select.add(new Option('Manter no Stylecard sem memorizar (item novo ou sem vínculo)',''));
+        livres.forEach((o,i)=>select.add(new Option(o.meta.linhaOriginal||o.base.produto,String(i))));
+        card.append(nome,select);lista.appendChild(card);return select;
+      });
+      const atualizar=()=>campos.forEach(c=>Array.from(c.options).forEach(o=>{o.disabled=o.value!==''&&campos.some(d=>d!==c&&d.value===o.value);}));
+      campos.forEach(c=>c.addEventListener('change',atualizar));
+      if(!await promessa)return false;
+      campos.forEach((c,i)=>{if(c.value!=='')pendentes[i].origem=livres[Number(c.value)];});
+      return true;
     }
     function responderModal_(valor){
       fecharModal('modalLearnCorrections');
