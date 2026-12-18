@@ -4028,7 +4028,37 @@ body.tour-active {
     grid-column: 1 / -1;
   }
 }
-  </style>
+  /* Os avisos reutilizam a janela de confirmação já existente. */
+#learnCorrectionsList .ignored-card { padding: 14px 6px 14px 18px; }
+#learnCorrectionsList .learn-correction-line {
+  color: var(--tomato);
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+#learnCorrectionsList .ir-bloco {
+  display: block;
+  padding: 6px 0 2px;
+  background: transparent;
+  border: 0;
+  color: #b7b2af;
+  font: 500 11px/1.5 'IBM Plex Mono', monospace;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+#learnCorrectionsList .ir-bloco:hover, #learnCorrectionsList .ir-bloco:focus-visible { color: var(--ivory); }
+#learnCorrectionsList select { margin: 4px 0; min-height: 40px; padding: 8px 0; }
+#learnCorrectionsList select option { color: var(--ivory); background: #151415; }
+#learnCorrectionsList label { margin-top: 10px; line-height: 1.5; cursor: pointer; }
+#modalLearnCorrections .modal-actions { flex-shrink: 0; }
+#modalLearnCorrections #reviewEdBtn { background: transparent; border-color: #766d81; color: var(--ivory); }
+#modalLearnCorrections #saveCorrectionsBtn { background: var(--tomato); color: #161219; border-color: var(--tomato); }
+#modalLearnCorrections #reviewEdBtn:hover, #modalLearnCorrections #saveCorrectionsBtn:hover { background: var(--ivory); color: #161219; }
+</style>
 </head>
 <body>
   <div id="profileScreen">
@@ -4137,7 +4167,7 @@ body.tour-active {
                 <span class="sheet-step">ENTRADA / 01</span>
                 <label id="lblInputText" for="inputList" data-i18n="lblInput">Inventário</label>
               </div>
-              <span class="sheet-command">COLE A LISTA</span>
+              <span class="sheet-command" id="perfilInventario">COLE A LISTA</span>
             </header>
             <textarea id="inputList" data-i18n="phInput" placeholder="Cole a lista de itens aqui..." spellcheck="false"></textarea>
             <footer class="sheet-footer"><span>INVENTÁRIO BRUTO</span><span>VISUALIZADOR SECOND LIFE</span></footer>
@@ -4275,7 +4305,7 @@ body.tour-active {
           </button>
 
           <header class="system-page-hero">
-            <span class="system-page-kicker">SHOK DATABASE / STORE ARCHIVE</span>
+            <span class="system-page-kicker" id="perfilLojas">SHOK DATABASE / STORE ARCHIVE</span>
             <h1>Lojas <em>Registradas</em></h1>
             <p>Consulte, pesquise e mantenha organizada a memória de lojas usada na geração automática dos seus Stylecards.</p>
           </header>
@@ -4332,7 +4362,7 @@ body.tour-active {
           </button>
 
           <header class="system-page-hero">
-            <span class="system-page-kicker">SHOK DATABASE / NEW STORE</span>
+            <span class="system-page-kicker" id="perfilCadastro">SHOK DATABASE / NEW STORE</span>
             <h1>Adicionar <em>Loja</em></h1>
             <p>Registre uma loja ou cole várias linhas de uma vez. O sistema usará esses dados para completar automaticamente seus próximos notecards.</p>
           </header>
@@ -4386,7 +4416,7 @@ body.tour-active {
   <div class="modal-overlay" id="modalSuccess"><div class="modal" style="width:350px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalSuccess')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 style="color: var(--mmc-green);" id="titleSuccess" data-i18n="titleSuccess">Sucesso</h3><p id="successMsg" style="margin-bottom: 25px;"></p><div class="modal-actions"><button type="button" class="btn btn-secondary" style="width: 100%;" onclick="fecharModal('modalSuccess')" data-i18n="btnOkSuccess">OK</button></div></div></div>
   <div class="modal-overlay" id="modalDiscordShare"><div class="modal" style="width:500px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalDiscordShare')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3>Enviar para Discord</h3><p>Informe o nome do shape e o link da imagem para enviar o Stylecard ao canal.</p><label class="discord-name-label" for="discordShapeName">Nome do shape</label><input type="text" id="discordShapeName" maxlength="100" placeholder="Shok - NAME Shape [Lel NAME]" onkeydown="if(event.key === 'Enter') document.getElementById('discordGyazoLink').focus()"><label class="discord-name-label is-second" for="discordGyazoLink">Gyazo Link</label><input type="url" id="discordGyazoLink" maxlength="500" placeholder="Cole aqui o link do Gyazo" inputmode="url" onkeydown="if(event.key === 'Enter') enviarNotecardDiscord()"><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-success" id="discordSubmitBtn" style="width:100%;" onclick="enviarNotecardDiscord()">Enviar arquivo</button></div></div></div>
   <div class="modal-overlay" id="modalIgnored"><div class="modal" style="width:700px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalIgnored')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="ignoredTitle">Itens ignorados</h3><p data-i18n="ignoredDesc">Confira os itens removidos automaticamente e o motivo.</p><div class="ignored-list" id="ignoredList"></div><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-secondary" style="width:100%;" onclick="fecharModal('modalIgnored')" data-i18n="btnOk">OK</button></div></div></div>
-  <div class="modal-overlay" id="modalLearnCorrections"><div class="modal" style="width:700px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="cancelarAprendizadoCorrecoes()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="learnCorrectionTitle">Memorizar correções?</h3><p data-i18n="learnCorrectionDesc">Salvar as correções somente neste perfil?</p><div class="ignored-list" id="learnCorrectionsList"></div><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-secondary" onclick="cancelarAprendizadoCorrecoes()" data-i18n="learnCorrectionNo">Não</button><button type="button" class="btn btn-success" id="saveCorrectionsBtn" onclick="confirmarAprendizadoCorrecoes()" data-i18n="learnCorrectionYes">Sim, memorizar</button></div></div></div>
+  <div class="modal-overlay" id="modalLearnCorrections"><div class="modal" style="width:700px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="cancelarAprendizadoCorrecoes()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="learnCorrectionTitle">Memorizar correções?</h3><p data-i18n="learnCorrectionDesc">Salvar as correções somente neste perfil?</p><div class="ignored-list" id="learnCorrectionsList"></div><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-secondary" id="reviewEdBtn" onclick="cancelarAprendizadoCorrecoes()" data-i18n="learnCorrectionNo">Não</button><button type="button" class="btn btn-success" id="saveCorrectionsBtn" onclick="confirmarAprendizadoCorrecoes()" data-i18n="learnCorrectionYes">Sim, memorizar</button></div></div></div>
   <div class="modal-overlay" id="modalProcessingSummary"><div class="modal processing-summary-modal"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharResumoProcessamento_()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 id="processingSummaryTitle">Pronto para usar.</h3><p id="processingSummaryIntro">O painel começa curto. Abra apenas a informação que deseja conferir.</p><div class="processing-summary-overview" id="processingSummaryOverview"><strong>Stylecard pronto</strong><div class="processing-summary-stats" id="processingSummaryStats"></div></div><div class="processing-summary-sections" id="processingSummarySections"></div><div class="modal-actions processing-summary-actions"><button type="button" class="btn btn-secondary processing-summary-continue" onclick="fecharResumoProcessamento_()">Continuar</button></div></div></div>
 
   <div class="modal-overlay" id="modalFinalizeStylecard">
@@ -4466,11 +4496,28 @@ body.tour-active {
 
     const GABRIEL_PROFILE_AVATAR = "https://api.dicebear.com/7.x/adventurer/svg?seed=Gabriel&backgroundColor=add8e6";
 
+    let activeProfileID = null;
     let profileConfigs = {
       "P1": { name: "Saori", avatar: "https://api.dicebear.com/7.x/lorelei/svg?seed=Saori&backgroundColor=ffb6c1", hasPassword: false },
       "P2": { name: "Gabriel", avatar: GABRIEL_PROFILE_AVATAR, hasPassword: false }
     };
+    function nomePerfilAtual_() {
+      return profileConfigs[activeProfileID]?.name || activeProfileID || '';
+    }
+    function identificarPerfil_() {
+      const nome = nomePerfilAtual_();
+      if (!nome) return;
+      const curto = Array.from(nome);
+      const rotulo = curto.length > 16 ? curto.slice(0, 15).join('') + '…' : nome;
+      const campo = document.getElementById('perfilInventario');
+      campo.textContent = 'PERFIL / ' + rotulo.toUpperCase();
+      campo.title = 'Perfil ativo — ' + nome;
+      for (const id of ['perfilLojas','perfilCadastro']) {
+        document.getElementById(id).textContent = 'PERFIL / ' + nome.toUpperCase();
+      }
+    }
     function renderProfiles() {
+      identificarPerfil_();
       ['P1', 'P2'].forEach(id => {
          if(profileConfigs[id]) {
            const imgEl = document.getElementById('img-' + id);
@@ -4487,7 +4534,7 @@ body.tour-active {
 
     const availableAvatars = ["https://api.dicebear.com/7.x/lorelei/svg?seed=Saori&backgroundColor=ffb6c1", "https://api.dicebear.com/7.x/adventurer/svg?seed=Gabriel&backgroundColor=add8e6", "https://api.dicebear.com/7.x/lorelei/svg?seed=Mimi&backgroundColor=b6e3f4", "https://api.dicebear.com/7.x/adventurer/svg?seed=Felix&backgroundColor=ffd5dc", "https://api.dicebear.com/7.x/bottts/svg?seed=Robot&backgroundColor=c0aede", "https://api.dicebear.com/7.x/avataaars/svg?seed=Suki&backgroundColor=ffdfbf", "https://api.dicebear.com/7.x/micah/svg?seed=Gamer&backgroundColor=d1d4f9"];
     let currentSelectedAvatarUrl = "";
-    let activeProfileID = null;
+
     let sessionToken = "";
     let activeProfileElement = null;
     let profileOpening = false;
@@ -5381,6 +5428,7 @@ body.tour-active {
       if(!r||r.versao!==6||r.perfil!==id||id!==activeProfileID||typeof r.token!=='string'||!r.token)
         throw new Error('PROFILE_LOGIN_RESPONSE_INVALID');
       sessionToken=r.token;
+      identificarPerfil_();
       executarAnimacaoNetflix();
     }
 
@@ -5606,7 +5654,7 @@ body.tour-active {
       learnCorrectionSaving: "SAVING...",
       learnCorrectionSaved: "{n} correction(s) saved! The system will use this memory in future Stylecards."
     });
-    i18n.pt.tipsInst = '<li>Edite o resultado e clique em <b>Atualizar Ordem</b> para memorizar. NO e IGNORE removem o item apenas neste perfil.</li><li>Para ensinar uma marca use <b>STORE: TOP1SALON | T1S</b>. O apelido sai do texto final.</li><li>Em <b>Adicionar loja</b>, use o seletor para editar a memória, rever ignorados ou mudar regras.</li>';
+    i18n.pt.tipsInst = '<li>Edite o resultado e clique em <b>Atualizar Ordem</b> para memorizar. IGNORE oculta o original preservando a ficha. NO grava uma preferência de exclusão para o produto. Ambos valem apenas neste perfil. Para desfazer, vá a Adicionar loja e escolha Itens ignorados.</li><li>Use N\\A quando STORE ou SLURL não se aplicar. Para continuar um rascunho, escolha Atualizar mesmo assim.</li><li>Para ensinar uma marca use <b>STORE: TOP1SALON | T1S</b>. O apelido sai do texto final.</li><li>Em <b>Adicionar loja</b>, use o seletor para editar a memória, rever ignorados ou mudar regras.</li>';
     const currentLang = 'pt';
     function aplicarInterfacePortuguesa_() {
       document.documentElement.lang = 'pt-BR';
@@ -5936,85 +5984,179 @@ body.tour-active {
       return String(s||'').normalize('NFKC').replace(/[\u200b\ufeff]/g,'')
         .replace(/[‘’ʼ]/g,"'").replace(/[–—‑]/g,'-').replace(/\s+/g,' ').trim().toUpperCase();
     }
+    const camposEd_=['botao','produto','loja','slurl','info'];
+    const etiquetasEd_=['BUTTON NAME','PRODUCT NAME','STORE','SLURL','INFO'];
+    const ocultoEd_=b=>['IGNORE','NO'].includes(b.botao);
+    const naoAplicaEd_=s=>/^N[\\/]A$/i.test(s);
+    const emBrancoEd_=s=>!s||s==='?';
+    const urlEd_=s=>s.length<=2048&&/^(?:https?:\/\/(?:[\w-]+\.)+[\w-]+(?::\d+)?(?:[/?#][^\s<>"\\]*)?|(?:secondlife|hop):\/\/[^\s<>"\\]+)$/i.test(s);
+    const chaveEd_=s=>normalizarChaveProduto_(s);
+    const igualEd_=(a,b)=>a.bruto===b.bruto&&camposEd_.every(k=>a[k]===b[k]);
+    let antesDaEdicao_=null,ordemManualEd_=false;
     function lerBlocos_(txt){
       const grupos=String(txt).replace(/\r\n?/g,'\n').split(/^[ \t]*-{5,}[ \t]*$/m).map(x=>x.trim()).filter(Boolean);
-      return grupos.map((grupo,i)=>{
-        const campos=['BUTTON NAME','PRODUCT NAME','STORE','SLURL','INFO'];
-        const linhas=grupo.split('\n').filter(x=>x.trim());
-        const erro='Confira o bloco '+(i+1)+'. Mantenha os cinco campos, um por linha, e o separador.';
-        if(linhas.length!==5)throw new Error(erro);
-        const v=campos.map((c,j)=>{
-          const m=linhas[j].match(new RegExp('^\\s*'+c+'\\s*:(.*)$','i'));
-          if(!m)throw new Error(erro);
-          return m[1].trim();
-        });
-        if(!v[1])throw new Error('Preencha PRODUCT NAME no bloco '+(i+1)+'.');
-        return {botao:v[0].toUpperCase()||'?',produto:v[1],loja:v[2]||'?',slurl:v[3],info:v[4]};
+      return grupos.map(grupo=>{
+        const b={botao:'',produto:'',loja:'',slurl:'',info:''}, vistos=new Set();
+        for(const linha of grupo.split('\n').filter(x=>x.trim())){
+          const m=linha.match(/^\s*(BUTTON NAME|PRODUCT NAME|STORE|SLURL|INFO)\s*:(.*)$/i);
+          const k=m&&camposEd_[etiquetasEd_.indexOf(m[1].toUpperCase())];
+          if(!k||vistos.has(k)){b.bruto=grupo;break;}
+          vistos.add(k);b[k]=m[2].trim();
+        }
+        if(!vistos.size)b.bruto=grupo;
+        if(!vistos.has('info'))b.semCampoInfo=true;
+        b.botao=b.botao.toUpperCase();
+        return b;
       });
     }
+    function textoBloco_(b){
+      return b.bruto||camposEd_.map((k,j)=>etiquetasEd_[j]+': '+b[k]).join('\n');
+    }
     function montarTexto_(blocos){
-      if(!blocos.length)return '';
-      return blocos.map(b=>[separador_,'BUTTON NAME: '+b.botao,'PRODUCT NAME: '+b.produto,
-        'STORE: '+b.loja,'SLURL: '+b.slurl,'INFO: '+b.info].join('\n')).join('\n')+'\n'+separador_+'\n';
+      return blocos.length?separador_+'\n'+blocos.map(textoBloco_).join('\n'+separador_+'\n')+'\n'+separador_+'\n':'';
     }
     function definirSaida_(blocos,metas){
+      ordemManualEd_=false;
       const output=document.getElementById('outputList');
       ultimoTexto_=montarTexto_(blocos);
       output.value=ultimoTexto_;
-      originais_=blocos.map((b,i)=>({base:{...b},meta:metas[i]||null}));
+      originais_=blocos.map((b,i)=>({base:{...b},meta:metas[i]||null,ultimo:{...b}}));
       trilha_=originais_.map(x=>({origem:x,atual:x.base}));
+      antesDaEdicao_=null;
     }
-    // Edições dentro de um bloco acompanham o mesmo item, mesmo que o nome mude inteiro.
-    // Em colagens com vários blocos, só aceitamos vínculos únicos. Nunca usamos
-    // a posição para adivinhar a identidade de dois itens renomeados ao mesmo tempo.
-    function rastrear_(blocos){
-      const anteriores=trilha_;
-      const mesmo=(a,b)=>a.produto===b.produto&&a.loja===b.loja&&a.botao===b.botao&&a.info===b.info&&a.slurl===b.slurl;
-      const porNome=(a,b)=>normalizarChaveProduto_(a.produto)===normalizarChaveProduto_(b.produto);
-      if(blocos.length===anteriores.length){
-        let alterados=0;
-        for(let i=0;i<blocos.length;i++)if(!mesmo(blocos[i],anteriores[i].atual))alterados++;
-        if(alterados<2){
-          trilha_=blocos.map((b,i)=>({origem:anteriores[i].origem,atual:b}));return;
+
+    // O objeto origem é estável e contém as linhas reais do inventário, inclusive pares L/R.
+    // O texto editável não leva marcadores invisíveis nem IDs no produto exportado.
+    function indiceTrecho_(txt,pos){
+      const partes=txt.slice(0,pos).split(/^[ \t]*-{5,}[ \t]*$/m);
+      return partes.slice(0,-1).filter(t=>t.trim()).length;
+    }
+    function sinaisEd_(b){
+      const tokens=s=>chaveEd_(s).normalize('NFD').replace(/\p{M}/gu,'').match(/[\p{L}\p{N}]+/gu)||[];
+      const loja=tokens((b.loja||'').split(' | ')[0]);
+      const marca=loja.join('');
+      const termos={NARIZ:'NOSE',OLHOS:'EYES',BOCA:'MOUTH',PELE:'SKIN',CORPO:'BODY',CABECA:'HEAD',CABELO:'HAIR',SOBRANCELHAS:'BROWS',TATUAGEM:'TATTOO',UNHAS:'NAILS',ORELHAS:'EARS'};
+      const palavras=new Set(tokens(b.produto).map(x=>termos[x]||x).filter(x=>x.length>=3&&!loja.includes(x)&&
+        !['FOR','THE','ADD','EVO','EVOX','BOM','LEL','LEGACY','MEDIUM','BLACK','WHITE','FATPACK','NEW'].includes(x)));
+      const detalhes=new Set(tokens(b.info));
+      return {marca:naoAplicaEd_(b.loja)?'':marca,palavras,detalhes,botao:b.botao,slurl:b.slurl};
+    }
+    function pontuarEd_(a,b,entreVizinhos){
+      const marca=a.marca&&a.marca===b.marca,botao=a.botao&&a.botao!=='?'&&a.botao===b.botao;
+      const url=a.slurl&&a.slurl===b.slurl&&urlEd_(a.slurl);
+      let comuns=0,descricao=0;
+      for(const x of a.palavras){
+        if(b.palavras.has(x))comuns++;
+        else if(b.detalhes.has(x))descricao++;
+      }
+      // Nem a posição nem a loja isoladamente identificam um produto.
+      if(!(comuns>=2||marca&&(comuns>=1||descricao>=2)||botao&&entreVizinhos&&comuns>=1))return 0;
+      return comuns*8+descricao*3+(marca?5:0)+(url?2:0)+(botao?2:0)+(entreVizinhos?2:0);
+    }
+    function rastrear_(blocos,evento){
+      const anterior=trilha_, mesmaQtd=blocos.length===anterior.length;
+      let mudaram=[];
+      if(mesmaQtd)blocos.forEach((b,i)=>{if(!igualEd_(b,anterior[i].atual))mudaram.push(i);});
+      if(mesmaQtd&&!mudaram.length)return;
+      if(mesmaQtd&&mudaram.length===1){
+        const i=mudaram[0];
+        const local=evento?evento.local===i:(!blocos[i].bruto&&!anterior[i].atual.bruto&&
+          camposEd_.filter(k=>blocos[i][k]!==anterior[i].atual[k]).length===1);
+        if(local){
+          const ref=anterior[i];
+          ref.atual=blocos[i];
+          if(ref.origem&&!ref.atual.bruto)ref.origem.ultimo=ref.atual;
+          return;
         }
       }
-      const ocupadas=new Set(),refs=blocos.map(()=>null);
-      const candidatos=originais_.filter(o=>o.meta).map(o=>({origem:o,atual:o.base}));
-      anteriores.forEach(x=>{
-        const idx=candidatos.findIndex(c=>c.origem===x.origem);
-        if(idx>=0)candidatos[idx]=x;
-      });
-      for(const teste of [mesmo,(a,b)=>porNome(a,b)&&a.loja===b.loja,porNome]){
-        const propostas=new Map();
+      const usadas=new Set(),refs=blocos.map(()=>null);
+      const ligar=(i,o)=>{refs[i]=o;usadas.add(o);};
+      const fontes=originais_.filter(o=>o.meta);
+      // Blocos recortados permanecem disponíveis com o último nome e o nome de geração.
+      const nome=b=>b.produto?chaveEd_(b.produto):'';
+      const porChave=[
+        b=>JSON.stringify(camposEd_.map(k=>b[k])),
+        b=>nome(b)&&JSON.stringify([nome(b),chaveEd_(b.loja)]),
+        nome
+      ];
+      for(const chave of porChave){
+        const indice=new Map(),unicos=new Map();
+        for(const o of fontes){
+          if(usadas.has(o))continue;
+          for(const b of [o.ultimo||o.base,o.base]){
+            const k=chave(b);
+            if(k)indice.set(k,indice.has(k)&&indice.get(k)!==o?null:o);
+          }
+        }
         blocos.forEach((b,i)=>{
-          if(refs[i])return;
-          const opcoes=candidatos.filter(x=>!ocupadas.has(x.origem)&&(teste(x.atual,b)||teste(x.origem.base,b)));
-          if(opcoes.length===1){
-            const o=opcoes[0].origem;
-            propostas.set(o,propostas.has(o)?null:i);
+          if(refs[i]||b.bruto)return;
+          const o=indice.get(chave(b));
+          if(o)unicos.set(o,unicos.has(o)?null:i);
+        });
+        for(const [o,i] of unicos)if(i!==null)ligar(i,o);
+      }
+      // Só em colagens maiores. Exige uma escolha recíproca, distinta do segundo candidato.
+      // Uma inclusão manual isolada nunca recebe o ID de um bloco anteriormente excluído.
+      const bulk=!evento||evento.lote;
+      if(bulk){
+        const livres=fontes.filter(o=>!usadas.has(o));
+        const indices=new Map(fontes.map((o,i)=>[o,i]));
+        const sinais=new Map(livres.map(o=>[o,sinaisEd_(o.base)]));
+        const chaves=new Map();
+        for(const o of livres)for(const x of sinais.get(o).palavras){
+          if(!chaves.has(x))chaves.set(x,new Set());
+          chaves.get(x).add(o);
+        }
+        function melhor(m,k,c,v){
+          const p=m.get(k);
+          if(!p||v>p.v)m.set(k,{c,v,outra:p?p.v:0});
+          else p.outra=Math.max(p.outra,v);
+        }
+        const atual=new Map(),anteriorPorOrigem=new Map();
+        blocos.forEach((b,i)=>{
+          if(refs[i]||b.bruto||!b.produto)return;
+          const ed=sinaisEd_(b), opcoes=new Set();
+          for(const token of [...ed.palavras,...ed.detalhes])for(const o of chaves.get(token)||[])opcoes.add(o);
+          for(const o of opcoes){
+            const j=indices.get(o);
+            const proximo=!!(refs[i-1]&&refs[i+1]&&indices.get(refs[i-1])===j-1&&indices.get(refs[i+1])===j+1);
+            const v=pontuarEd_(sinais.get(o),ed,proximo);
+            if(v){melhor(atual,i,o,v);melhor(anteriorPorOrigem,o,i,v);}
           }
         });
-        propostas.forEach((i,o)=>{if(i!==null){refs[i]=o;ocupadas.add(o);}});
+        for(const [i,p] of atual){
+          const volta=anteriorPorOrigem.get(p.c);
+          if(p.v-p.outra>=3&&volta.c===i&&volta.v-volta.outra>=3)ligar(i,p.c);
+        }
       }
-      trilha_=blocos.map((b,i)=>({origem:refs[i],atual:b}));
+      trilha_=blocos.map((b,i)=>{
+        if(refs[i]&&!b.bruto)refs[i].ultimo=b;
+        return {origem:refs[i],atual:b};
+      });
     }
     function ouvirEditor_(){
       const out=document.getElementById('outputList');
-      out.addEventListener('input',()=>{
-        try {const atual=lerBlocos_(out.value);if(atual.length)rastrear_(atual);}
-        catch (_) { /* um campo pode estar incompleto enquanto se digita */ }
+      out.addEventListener('beforeinput',()=>{
+        const a=out.selectionStart,b=out.selectionEnd, trecho=out.value.slice(a,b);
+        const separa=/^[ \t]*-{5,}[ \t]*$/m.test(trecho);
+        antesDaEdicao_={local:separa||/BUTTON NAME\s*:[\s\S]*INFO\s*:/i.test(trecho)?-1:indiceTrecho_(out.value,a),
+          lote:(trecho.match(/BUTTON NAME\s*:/gi)||[]).length>1||!out.value.trim()};
+      });
+      out.addEventListener('input',e=>{
+        const evento=antesDaEdicao_;antesDaEdicao_=null;
+        if(evento&&e&&e.inputType==='insertFromPaste'&&((e.data||'').match(/BUTTON NAME\s*:/gi)||[]).length>1)evento.lote=true;
+        rastrear_(lerBlocos_(out.value),evento);
       });
     }
     function identificarEdicao_(origem,b){
       if(!origem||!origem.meta)return null;
-      const a=origem.base, meta=origem.meta, alteracoes=[];
-      const nomes={botao:'Botão',produto:'Produto',loja:'Loja',slurl:'SLURL',info:'INFO'};
-      for(const k in nomes)if(a[k]!==b[k])alteracoes.push(nomes[k]+' → '+(b[k]||'vazio'));
-      if(!alteracoes.length)return null;
+      const a=origem.base,meta=origem.meta,alteracoes=[];
+      for(const [i,k] of camposEd_.entries())if(a[k]!==b[k])alteracoes.push(etiquetasEd_[i]+' → '+(b[k]||'vazio'));
+      if(!alteracoes.length&&!meta.manual)return null;
+      if(!alteracoes.length)alteracoes.push('Produto incluído manualmente');
       return {linhasOriginais:meta.linhasOriginais,versoes:meta.versoes,produtoOriginal:meta.produtoBase,
-        ...b,produtoAlterado:a.produto!==b.produto,lojaConfirmada:a.loja!==b.loja,
-        categoriaAlterada:a.botao!==b.botao,slurlAlterada:a.slurl!==b.slurl,
-        infoAlterada:a.info!==b.info,alteracoes:alteracoes};
+        ...b,lojaAntes:a.loja,manual:!!meta.manual,produtoAlterado:a.produto!==b.produto,lojaConfirmada:a.loja!==b.loja,
+        categoriaAlterada:a.botao!==b.botao,slurlAlterada:a.slurl!==b.slurl,infoAlterada:!b.semCampoInfo&&a.info!==b.info,alteracoes};
     }
     async function gerarNotecard(){
       const input=document.getElementById('inputList'),out=document.getElementById('outputList');
@@ -6032,64 +6174,185 @@ body.tour-active {
         definirSaida_(blocos,res.itensMeta);
         ignoredItems=res.ignorados||[];
         atualizarContadorIgnorados_();
-        mostrarResumoProcessamento_(res.relatorio,blocos.length?{}:{titulo:'Todos os itens foram ignorados',intro:'Veja os motivos em Itens ignorados.'});
+        const nome=nomePerfilAtual_(),links=blocos.filter(x=>urlEd_(x.slurl)).length;
+        let intro='Perfil '+nome+'. '+links+' de '+blocos.length+' itens com SLURL.';
+        if(!res.lojasCadastradas&&res.lojasCadastradas===0)intro+=' Para cadastrar endereços neste perfil, use Adicionar loja.';
+        mostrarResumoProcessamento_(res.relatorio,blocos.length?{intro}:{titulo:'Todos os itens foram ignorados',intro:'Perfil '+nome+'. Veja os motivos em Itens ignorados.'});
       }catch(error){alerta(traduzirErroApi(error));}
       finally{btn.innerText='Stylecard →';gerando_=false;out.readOnly=false;input.readOnly=false;}
     }
-    async function reorganizar(){
-      if(savingCorrectionsNow||gerando_)return;
-      const out=document.getElementById('outputList');
-      if(!out.value.trim())return alerta(t('errNoGen'));
-      let blocos;
-      try{blocos=lerBlocos_(out.value);}catch(e){return alerta(e.message);}
-      if(!blocos.length)return alerta(t('errNoGen'));
-      if(!originais_.length){out.value=montarTexto_(blocos.sort((a,b)=>indiceCategoria_(a.botao)-indiceCategoria_(b.botao)));return alerta('Ordem atualizada. Para memorizar, gere o notecard pela lista original do avatar.');}
-      rastrear_(blocos);
-      const perfil=activeProfileID;
-      savingCorrectionsNow=true;out.readOnly=true;
-      try {
-        if(trilha_.some(x=>!x.origem||!x.origem.meta)) {
-          const continuar=await resolverVinculos_();
-          if(!continuar||activeProfileID!==perfil)return;
+    function problemasEd_(d){
+      const {b,origem}=d, p=[];
+      if(b.bruto)return ['Bloco incompleto ou com linha fora do padrão. O texto será mantido para revisão.'];
+      if(!origem?.meta)p.push('Sem vínculo com o inventário.');
+      if(ocultoEd_(b))return p;
+      if(emBrancoEd_(b.botao))p.push('Categoria em aberto.');
+      if(b.botao.length>120||b.botao.startsWith('IGNORE|'))p.push('Revise BUTTON NAME.');
+      if(emBrancoEd_(b.produto))p.push('Nome do produto em aberto.');
+      if(b.produto.length>2000||b.info.length>6000)p.push('Nome ou INFO excede o limite de gravação.');
+      if(emBrancoEd_(b.loja))p.push('Loja em aberto.');
+      else if(b.loja.split(/\s+\|\s+/).length>2||b.loja.split(/\s+\|\s+/).some(x=>x.length>120||/=>|:\/\/|#ERROR!|#NAME\?/i.test(x)))p.push('Revise STORE.');
+      if(emBrancoEd_(b.slurl)){
+        if(!naoAplicaEd_(b.loja))p.push('SLURL em branco.');
+      }else if(b.slurl!=='-'&&!naoAplicaEd_(b.slurl)&&!urlEd_(b.slurl))p.push('SLURL inválida “'+b.slurl+'”. O texto ficará no editor.');
+      if(origem?.base&&b.loja!==origem.base.loja&&b.slurl&&b.slurl===origem.base.slurl&&urlEd_(b.slurl))
+        p.push('O endereço da loja anterior não será transferido para a nova.');
+      return p;
+    }
+    function abrirRevisaoEd_(dados){
+      const pendentes=dados.filter(d=>d.problemas.length);
+      if(!pendentes.length)return Promise.resolve(true);
+      const ocupados=new Set(dados.map(d=>d.origem));
+      const livres=originais_.filter(o=>o.meta&&!ocupados.has(o));
+      const promessa=confirmarNoSite_('Só os campos válidos serão salvos no perfil '+nomePerfilAtual_()+'. As pendências continuarão no editor. Se um nome mudou, escolha o original apenas quando necessário.');
+      const dialog=document.getElementById('modalLearnCorrections');
+      dialog.querySelector('h3').textContent=pendentes.length===1?'1 bloco para conferir':pendentes.length+' blocos para conferir';
+      document.getElementById('saveCorrectionsBtn').textContent='Atualizar mesmo assim';
+      document.getElementById('reviewEdBtn').textContent='Revisar';
+      const lista=document.getElementById('learnCorrectionsList');lista.scrollTop=0;
+      const seletores=[];
+      for(const d of pendentes){
+        const b=d.b;
+        const card=document.createElement('div');card.className='ignored-card';
+        const nome=document.createElement('div');nome.className='ignored-product';
+        nome.textContent='#'+d.numero+'  '+(b.produto||d.origem?.meta?.linhaOriginal||b.bruto?.split('\n')[0]||'Produto sem nome');
+        const texto=document.createElement('div');texto.className='learn-correction-line';
+        if(!d.origem?.meta&&!livres.length&&!b.bruto)d.problemas[0]='Bloco manual. O nome será usado como referência se você mantiver a opção abaixo.';
+        texto.textContent=d.problemas.join(' ');
+        card.append(nome,texto);
+        if(!d.origem?.meta&&!b.bruto){
+          const select=document.createElement('select');select.style.width='100%';
+          select.setAttribute('aria-label','Referência do bloco '+d.numero);
+          const op=(texto,valor)=>select.appendChild(new Option(texto,valor));
+          op('Manter no editor sem associar ainda','');
+          if(b.produto&&b.produto!=='?')op('Item novo — usar seu nome como referência','novo');
+          livres.forEach((o,i)=>op(o.meta.linhaOriginal,String(i)));
+          select.value=(!livres.length&&b.produto&&b.produto!=='?')?'novo':'';
+          d.seletor=select;seletores.push(select);
+          card.appendChild(select);
         }
-      } finally {savingCorrectionsNow=false;out.readOnly=false;}
-      const dados=trilha_.map(({origem,atual})=>({b:{...atual},meta:origem&&origem.meta,c:identificarEdicao_(origem,atual)}));
-      const semVinculo=dados.filter(d=>!d.meta);
-      const correcoes=dados.map(d=>d.c).filter(Boolean);
-      const invalidos=dados.filter(d=>d.b.slurl&&!/^(?:https?|secondlife|hop):\/\/[^\s<>"\\]+$/i.test(d.b.slurl)&&!/^N[\\/]A$/i.test(d.b.slurl));
-      if(invalidos.length){
-        return alerta('Confira o campo SLURL destes produtos: '+invalidos.map(d=>d.b.produto+' ('+d.b.slurl+')').join('; ')+'. Use uma URL, N\\A ou deixe vazio. Suas edições foram mantidas.');
+        if(d.origem?.base?.slurl&&!b.slurl&&!ocultoEd_(b)&&!b.bruto){
+          const label=document.createElement('label'),check=document.createElement('input');
+          check.type='checkbox';
+          check.style.cssText='width:14px;min-height:0;height:14px;padding:0;margin:0 8px 0 0;vertical-align:middle;accent-color:var(--tomato)';
+          label.append(check,'Deixar este produto sem link nas próximas gerações');
+          card.appendChild(label);d.semLink=check;
+        }
+        const focar=document.createElement('button');
+        focar.type='button';focar.className='ir-bloco';focar.textContent='Ir ao bloco '+d.numero;
+        focar.onclick=()=>{pendentes[0].irPara=d.numero;cancelarAprendizadoCorrecoes();};
+        card.appendChild(focar);
+        lista.appendChild(card);
       }
+      const validar=()=>{
+        const usados=new Set(seletores.map(x=>x.value).filter(x=>x!==''&&x!=='novo'));
+        for(const s of seletores)for(const op of s.options)
+          op.disabled=op.value!==s.value&&usados.has(op.value);
+      };
+      seletores.forEach(s=>s.addEventListener('change',validar));
+      return promessa.then(ok=>{
+        if(!ok){
+          const n=pendentes[0].irPara||pendentes[0].numero;
+          const out=document.getElementById('outputList');
+          const partes=out.value.split(/^[ \t]*-{5,}[ \t]*$/m).map(x=>x.trim()).filter(Boolean);
+          let desde=0,ate=0;
+          for(const pedaco of partes.slice(0,n)){desde=out.value.indexOf(pedaco,ate);ate=desde+pedaco.length;}
+          out.readOnly=false;out.focus();
+          if(out.setSelectionRange)out.setSelectionRange(desde,ate);
+          return false;
+        }
+        for(const d of pendentes){
+          if(!d.seletor||d.seletor.value==='')continue;
+          if(d.seletor.value==='novo'){
+            const nome=d.b.produto;
+            d.origem={base:{botao:'',produto:'',loja:'',slurl:'',info:''},
+              meta:{manual:true,linhaOriginal:nome,linhasOriginais:[nome],versoes:[''],produtoBase:nome}};
+          }else d.origem=livres[Number(d.seletor.value)];
+        }
+        return true;
+      });
+    }
+    async function reorganizar(){
+      if(savingCorrectionsNow||gerando_||respostaPendente_)return;
+      const out=document.getElementById('outputList'),perfil=activeProfileID;
+      const blocos=lerBlocos_(out.value);
+      if(!blocos.length)return alerta(t('errNoGen'));
+      rastrear_(blocos);
+      const dados=trilha_.map(({origem,atual},i)=>({b:{...atual},origem,numero:i+1}));
+      dados.forEach(d=>d.problemas=problemasEd_(d));
       savingCorrectionsNow=true;out.readOnly=true;
       try{
-        let resposta={salvas:0,preferencias:[],lojas:[],avisos:[]};
-        if(correcoes.length){
-          resposta=await callApi('registrarPreferenciasEdicao',{correcoes:correcoes});
-          if(!resposta||resposta.perfil!==perfil||resposta.salvas!==correcoes.length)throw new Error('SHOK: A gravação não foi confirmada. Confira a base.');
-        }
-        const porLinha=new Map(resposta.preferencias.map(p=>[p.linhaOriginal,p]));
-        const saida=[];
+        if(!await abrirRevisaoEd_(dados)||activeProfileID!==perfil)return;
+        const correcoes=[];
         for(const d of dados){
-          const b=d.b;
-          const p=d.meta&&porLinha.get(d.meta.linhaOriginal);
-          if(p){
-            d.meta={...d.meta,versoes:p.versoes};
-            b.loja=p.loja;b.botao=p.botao;b.slurl=p.slurl;
-          }
-          if(['NO','IGNORE'].includes(b.botao)){
-            ignoredItems.push({item:b.produto,motivo:b.botao==='NO'?'REGRA_NO':'IGNORE_PERFIL'});
-          }else saida.push(d);
+          if(d.b.bruto||!d.origem?.meta)continue;
+          const c=identificarEdicao_(d.origem,d.b);
+          if(!c)continue;
+          c.numero=d.numero;c.semLink=!!d.semLink?.checked;
+          d.id=correcoes.length;correcoes.push(c);
         }
-        saida.sort((a,b)=>indiceCategoria_(a.b.botao)-indiceCategoria_(b.b.botao));
+        let resposta={salvas:0,preferencias:[],recusados:[],lojas:[],avisos:[]};
+        if(correcoes.length){
+          resposta=await callApi('registrarPreferenciasEdicao',{correcoes,parcial:true});
+          if(activeProfileID!==perfil||!resposta||resposta.perfil!==perfil||!Array.isArray(resposta.recusados)||
+             resposta.preferencias.length+resposta.recusados.length!==correcoes.length)
+            throw new Error('SHOK: Confira a versão do Apps Script. As edições continuam no editor.');
+        }
+        const porId=new Map(resposta.preferencias.map(p=>[p.id,p]));
+        const saida=[],ignorados=ignoredItems.slice(),aprendidas=[];
+        // Manter a ordem escolhida neste cartão se o usuário moveu blocos entre categorias.
+        const posicoes=new Map(originais_.map((o,i)=>[o,i]));
+        const sequencia=dados.map(d=>posicoes.get(d.origem)).filter(i=>i!==undefined);
+        if(sequencia.some((n,i)=>i>0&&n<sequencia[i-1]))ordemManualEd_=true;
+        const usados=new Set(dados.map(d=>d.origem).filter(Boolean));
+        const livres=originais_.filter(o=>o.meta&&!usados.has(o));
+        const avisos=resposta.avisos.slice();
+        let semSalvar=false,removidos=0;
+        for(const d of dados){
+          const b=d.b, c=correcoes[d.id],p=porId.get(d.id);
+          if(!ocultoEd_(b)&&(emBrancoEd_(b.produto)||!b.loja||!b.botao||b.bruto||
+            b.slurl&&!naoAplicaEd_(b.slurl)&&b.slurl!=='-'&&!urlEd_(b.slurl)))semSalvar=true;
+          let origem=d.origem;
+          if(p){
+            if(p.salvou)aprendidas.push(c);
+            if(p.comando){
+              for(const item of origem.meta.linhasOriginais){
+                if(!ignorados.some(x=>x.item===item))ignorados.push({item,motivo:p.comando==='NO'?'REGRA_NO':'IGNORE_PERFIL'});
+              }
+              removidos++;continue;
+            }
+            if(b.loja&&p.loja)b.loja=p.loja;
+            if(b.botao&&p.botao)b.botao=p.botao;
+            if(b.slurl==='-'||c.semLink)b.slurl='';
+            else if(!c.slurlAlterada&&(c.lojaConfirmada||!b.slurl))b.slurl=p.slurl||'';
+            // A versão de concorrência acompanha a referência, não a posição na lista.
+            const meta={...origem.meta,manual:false,versoes:p.versoes};
+            origem={base:{...b},meta,ultimo:{...b}};
+            if(b.slurl&&!naoAplicaEd_(b.slurl)&&!urlEd_(b.slurl))semSalvar=true;
+          }else if(c){
+            semSalvar=true;
+            if(origem.meta.manual)origem=null;
+          }else if(b.bruto||!origem?.meta){
+            semSalvar=true;
+            avisos.push('Bloco '+d.numero+' — '+(b.produto||'sem nome')+' mantido no editor sem associação.');
+          }
+          if(!origem)origem={base:{...b},ultimo:{...b},meta:null};
+          saida.push({b,origem});
+        }
+        if(!ordemManualEd_)saida.sort((a,b)=>indiceCategoria_(a.b.botao)-indiceCategoria_(b.b.botao));
+        ignoredItems=ignorados;
         atualizarContadorIgnorados_();
-        const usados=new Set(dados.filter(d=>d.meta).map(d=>d.meta.linhaOriginal));
-        const pendentes=originais_.filter(o=>o.meta&&!usados.has(o.meta.linhaOriginal));
-        definirSaida_(saida.map(d=>d.b),saida.map(d=>d.meta));
-        originais_.push(...pendentes);
-        if(semVinculo.length)resposta.avisos.push(semVinculo.length+' bloco(s) mantidos no Stylecard sem memorizar por falta de vínculo.');
-        if(correcoes.length||semVinculo.length)mostrarResumoProcessamento_({regrasAprendidas:correcoes,lojasSalvas:resposta.lojas,avisos:resposta.avisos},
-          {titulo:'Correções memorizadas',intro:resposta.salvas+' edição(ões) salvas no perfil '+profileConfigs[perfil].name+'.',
-            mostrarEstatisticas:false,incluirIgnorados:false});
+        trilha_=saida.map(d=>({origem:d.origem,atual:d.b}));
+        originais_=saida.map(d=>d.origem).concat(livres);
+        out.value=montarTexto_(saida.map(d=>d.b));
+        ultimoTexto_=semSalvar?'':out.value;
+        if(semSalvar)avisos.push('Há valores pendentes apenas no editor. Revise-os ou copie o texto antes de gerar uma nova lista.');
+        const aviso=avisos.length||semSalvar;
+        const parte=(n,um,muitos)=>n+' '+(n===1?um:muitos);
+        mostrarResumoProcessamento_({regrasAprendidas:aprendidas,lojasSalvas:resposta.lojas,avisos},
+          {titulo:aviso?'Atualizado com avisos':'Stylecard atualizado',
+           intro:'Perfil '+nomePerfilAtual_()+'. '+parte(resposta.salvas,'bloco salvo','blocos salvos')+', '+parte(removidos,'removido','removidos')+' e '+saida.length+' no editor.',
+           mostrarEstatisticas:false,incluirIgnorados:false});
       }catch(error){alerta(traduzirErroApi(error));}
       finally{savingCorrectionsNow=false;out.readOnly=false;}
     }
@@ -6100,35 +6363,13 @@ body.tour-active {
       return new Promise(resolve=>{
         respostaPendente_=resolve;
         const dialog=document.getElementById('modalLearnCorrections');
+        document.getElementById('reviewEdBtn').textContent='Cancelar';
         dialog.querySelector('h3').textContent='Confirmar alteração';
         dialog.querySelector('p').textContent=texto;
         document.getElementById('learnCorrectionsList').replaceChildren();
         document.getElementById('saveCorrectionsBtn').textContent='Confirmar';
         abrirModal('modalLearnCorrections');
       });
-    }
-    async function resolverVinculos_(){
-      const pendentes=trilha_.filter(x=>!x.origem||!x.origem.meta);
-      const ocupados=new Set(trilha_.filter(x=>x.origem&&x.origem.meta).map(x=>x.origem));
-      const livres=originais_.filter(o=>o.meta&&!ocupados.has(o));
-      const promessa=confirmarNoSite_('Associe os produtos abaixo aos originais, se desejar. Você também pode continuar sem memorizar os blocos não associados. As demais correções serão salvas.');
-      const dialog=document.getElementById('modalLearnCorrections');
-      dialog.querySelector('h3').textContent='Revisar produtos';
-      document.getElementById('saveCorrectionsBtn').textContent='Continuar e salvar';
-      const lista=document.getElementById('learnCorrectionsList');
-      const campos=pendentes.map(x=>{
-        const card=document.createElement('div');card.className='ignored-card';
-        const nome=document.createElement('div');nome.className='ignored-product';nome.textContent=x.atual.produto+' — '+x.atual.loja;
-        const select=document.createElement('select');select.style.width='100%';select.setAttribute('aria-label','Produto original de '+x.atual.produto);
-        select.add(new Option('Manter no Stylecard sem memorizar (item novo ou sem vínculo)',''));
-        livres.forEach((o,i)=>select.add(new Option(o.meta.linhaOriginal||o.base.produto,String(i))));
-        card.append(nome,select);lista.appendChild(card);return select;
-      });
-      const atualizar=()=>campos.forEach(c=>Array.from(c.options).forEach(o=>{o.disabled=o.value!==''&&campos.some(d=>d!==c&&d.value===o.value);}));
-      campos.forEach(c=>c.addEventListener('change',atualizar));
-      if(!await promessa)return false;
-      campos.forEach((c,i)=>{if(c.value!=='')pendentes[i].origem=livres[Number(c.value)];});
-      return true;
     }
     function responderModal_(valor){
       fecharModal('modalLearnCorrections');
@@ -6143,6 +6384,7 @@ body.tour-active {
       try{
         const blocos=lerBlocos_(out.value);
         if(!blocos.length){alerta(t('errNoDown'));return false;}
+        if(blocos.some(b=>b.bruto))return alerta('Confira os blocos incompletos antes de exportar.');
         if(blocos.some(b=>['IGNORE','NO'].includes(b.botao)||/\s\|\s/.test(b.loja))){
           alerta('Clique em Atualizar Ordem antes de exportar para aplicar as remoções ou os apelidos.');return false;
         }
@@ -6349,7 +6591,7 @@ body.tour-active {
     // O seletor existente também permite administrar a memória sem abrir a planilha.
     const modos_={
       produtos:['Produtos salvos','Um bloco por produto','ORIGINAL + 5 CAMPOS','Mantenha ORIGINAL. Edite os campos abaixo. Campo vazio usa o valor automático.','Apague um bloco para esquecer o produto. Em SLURL, use um traço para deixar o link vazio.'],
-      ignorados:['Itens ignorados','Uma linha por item','NO => ITEM ORIGINAL','Apague a linha para voltar a exibir o item. Você também pode incluir uma linha com IGNORE => item.','NO e IGNORE atuam só neste perfil. Filtros automáticos ficam no editor de regras.'],
+      ignorados:['Itens ignorados','Uma linha por item','NO => ITEM ORIGINAL','Apague a linha para voltar a exibir o item. Você também pode incluir uma linha com IGNORE => item.','IGNORE oculta o original e mantém a ficha anterior. NO é uma preferência de exclusão. Filtros automáticos ficam no editor de regras.'],
       apelidos:['Apelidos de lojas','Mantenha o nome à esquerda','LOJA => NOME 1 | NOME 2','Acrescente as variações depois da seta. Separe os apelidos com | e mantenha uma linha por loja.','Exemplo: TOP1SALON => T1S | T1S-. Para remover os apelidos, deixe o lado direito vazio.'],
       regras:['Regras e ordem','Uma regra por linha','10 => CONTEM => eyes => EYES','Números menores vêm antes. Use INICIO, CONTEM ou EXATO. Separe alternativas com |.','Use 10 => ORDEM => HEAD para ordenar e 10 => MARCA => T1S => TOP1SALON para ligar uma marca à loja.']
     };
@@ -6365,6 +6607,7 @@ body.tour-active {
       const m=modos_[modo], dados=m?['MEMÓRIA / '+profileConfigs[activeProfileID].name.toUpperCase(),m[0],m[2],m[3],m[4],
         m[1].toUpperCase(),'Somente o perfil '+profileConfigs[activeProfileID].name+' será alterado.','Salvar alterações']:modeloLoja_.textos;
       campos.forEach((el,i)=>el.textContent=dados[i]);
+      if (!m) campos[6].textContent = 'As lojas serão salvas somente no perfil ' + nomePerfilAtual_() + '.';
       input.placeholder=m?(modo==='produtos'?'ORIGINAL: linha do inventário\nBUTTON NAME: \nPRODUCT NAME: \nSTORE: \nSLURL: \nINFO: ':m[2]):modeloLoja_.ph;
     }
     function podeTrocarModo_(){
@@ -6433,7 +6676,8 @@ body.tour-active {
           msg('Memória de '+profileConfigs[activeProfileID].name+' atualizada. Gere novamente para ver as mudanças.');
         }else{
           const res=await callApi('adicionarLoja',{texto:val,tag});
-          msg(t('msgSaved').replace('{n}',res));input.value='';abrirPaginaLojas();
+          msg(res + (res===1?' loja salva':' lojas salvas') + ' no perfil ' + nomePerfilAtual_() + '.');
+          input.value='';abrirPaginaLojas();
         }
       }catch(error){alerta(traduzirErroApi(error));}
       finally{
@@ -6560,7 +6804,7 @@ body.tour-active {
           browser.classList.add('is-empty');
           const empty = document.createElement('div');
           empty.className = 'store-grid-loading';
-          empty.textContent = 'Nenhuma loja registrada.';
+          empty.textContent = 'O perfil ' + nomePerfilAtual_() + ' ainda não tem lojas. Use Adicionar loja para cadastrar uma ou várias.';
           grid.appendChild(empty);
         } else {
           selecionarLoja_(0);
