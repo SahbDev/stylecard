@@ -4450,8 +4450,8 @@ body.tour-active {
   </div>
 
   <script>
-    // No Apps Script a API é nativa. Apenas em hospedagem externa, defina a URL /exec da nova implantação.
-    const API_URL = "";
+    // GitHub Pages → implantação existente do Google Apps Script.
+    const API_URL = "https://script.google.com/macros/s/AKfycbwXGfjjtVz_hRiIDNJvOlCYcSEO1MdcNLxxfH22r7zlAAEUrhqs9vhOu_ocECZ4C8pipw/exec";
     let STYLECARD_ORDER = [];
     function indiceCategoria_(v) { if (v === "?") return 9999; const i = STYLECARD_ORDER.indexOf(v); return i < 0 ? 1000 : i; }
     const SHAPE_HEAD_PARAM_IDS = new Set([
@@ -5333,24 +5333,6 @@ body.tour-active {
       }
     }
 
-    // O site publicado pelo Apps Script usa a comunicacao nativa da propria
-    // implantacao (sem CORS, sem redirecionamentos e sem URL desatualizada).
-    // O fetch HTTP permanece como alternativa para hospedagem externa.
-    function shokChamadaNativa_(payload) {
-      return new Promise((resolve, reject) => {
-        google.script.run
-          .withSuccessHandler(resposta => {
-            try {
-              const result = typeof resposta === 'string' ? JSON.parse(resposta) : resposta;
-              if (!result || result.status !== 'success') throw new Error((result && result.error) || 'API_ERROR');
-              resolve(result.data);
-            } catch (erro) { reject(erro); }
-          })
-          .withFailureHandler(erro => reject(new Error((erro && erro.message) || 'GOOGLE_SCRIPT_REQUEST_FAILED')))
-          .shokGateway(payload);
-      });
-    }
-
     async function callApi(action, data = {}) {
       try {
         const payload = { action: action, ...data };
@@ -5359,10 +5341,6 @@ body.tour-active {
         }
         if (sessionToken) payload.sessionToken = sessionToken;
 
-        if (typeof google !== 'undefined' && google.script && google.script.run) {
-          return await shokChamadaNativa_(payload);
-        }
-        if(!API_URL) throw new Error('SHOK: Abra o link do app publicado pelo Apps Script ou configure API_URL no HTML externo.');
         const response = await fetch(API_URL, {
           method: 'POST',
           body: JSON.stringify(payload),
@@ -5389,6 +5367,7 @@ body.tour-active {
         profileConfigs = dbConfigs;
         renderProfiles();
       } catch (error) {
+        if(String(error.message||'').startsWith('SHOK: '))alerta(traduzirErroApi(error));
         // Os dois perfis ja estao na tela, com os seus avatares corretos.
         // Falha transitoria da configuracao nao deve impedir o clique no perfil;
         // a tentativa de login exibira o erro real, se necessario.
@@ -5403,6 +5382,9 @@ body.tour-active {
         throw new Error('PROFILE_LOGIN_RESPONSE_INVALID');
       sessionToken=r.token;
       executarAnimacaoNetflix();
+      if(r.primeiroAcesso){
+        setTimeout(()=>msg('Você entrou com a senha de administrador. Use Configurações para definir uma senha diferente para cada perfil. Não compartilhe a senha administrativa.'),1950);
+      }
     }
 
     async function selectProfile(id, element) {
@@ -5471,7 +5453,7 @@ body.tour-active {
 
     async function verificarSenhaAdmin() {
       const input = document.getElementById('adminPassInput');
-      const senhaDigitada = String(input.value || '').trim();
+      const senhaDigitada = String(input.value || '');
       if (!senhaDigitada) return alerta(t('errAskPass'));
       try {
         await callApi('autorizarAcaoLoja', { senha: senhaDigitada });
@@ -6278,13 +6260,13 @@ body.tour-active {
       if (["INVALID_CREDENTIALS", "ADMIN_REQUIRED"].includes(code)) return t('errPass');
       if (code === 'ADMIN_PASSWORD_NOT_CONFIGURED') return 'Configure ADMIN_PASSWORD nas Propriedades do Apps Script.';
       if (code === 'PROFILE_SESSION_REQUIRED') return 'Sessão expirada. Copie as edições antes de recarregar o site e entrar novamente.';
-      if (code === 'PROFILE_LOGIN_RESPONSE_INVALID') return 'A API respondeu em um formato de login inesperado. Publique novamente a versão completa de Code.gs e Index.html na mesma implantação.';
-      if (/shokGateway/i.test(code) || code === 'GOOGLE_SCRIPT_REQUEST_FAILED') return 'A implantação ainda não está usando o Code.gs novo. Salve os dois arquivos, vá em Gerenciar implantações e publique uma Nova versão.';
+      if (code === 'PROFILE_LOGIN_RESPONSE_INVALID') return 'A API respondeu em um formato de login inesperado. Atualize o script na implantação existente e o index.html no GitHub.';
+      if(code==='Failed to fetch')return 'A conexão com o Apps Script falhou. Confira o endereço e o acesso da implantação atual.';
       if (code === 'PRODUCT_LINK_NOT_LANDMARK') return 'Links do Marketplace são aceitos como endereço da loja.';
       if (code === 'INVALID_SLURL' || code === 'INVALID_LANDMARK') return 'Informe um link válido para a loja (Second Life, Marketplace ou URL personalizada).';
       if (code === 'INVALID_STORE_NAME') return 'Nome de loja inválido ou longo demais. Revise a correção.';
       if (code === 'INVALID_CATEGORY') return 'Categoria inválida. Use letras, números, espaços, /, + ou & (até 42 caracteres).';
-      if(code==='DISCORD_WEBHOOK_NOT_CONFIGURED')return 'Configure DISCORD_WEBHOOK_URL_'+activeProfileID+' nas propriedades do script.';
+      if(code==='DISCORD_WEBHOOK_NOT_CONFIGURED')return 'Configure DISCORD_WEBHOOK_URL ou DISCORD_WEBHOOK_URL_'+activeProfileID+' no Apps Script.';
       if (code === "INVALID_GYAZO_URL") return "Informe um link válido do Gyazo.";
       if (code === "DISCORD_PERMISSION_REQUIRED") return "O Google Apps Script precisa ser autorizado para conectar ao Discord. Execute a função autorizarConexaoDiscord no editor do Apps Script.";
       if (code === "DISCORD_FETCH_ERROR") return "O Google Apps Script não conseguiu alcançar o Discord. Verifique o registro de execução do Apps Script.";
