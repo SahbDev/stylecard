@@ -4353,19 +4353,19 @@ body.tour-active {
                 </div>
 
                 <div class="store-select-wrap">
-                  <label for="tagSelect">Categoria geral para as linhas sem categoria</label>
+                  <label for="tagSelect">Categoria geral ou edição da memória</label>
                   <select id="tagSelect"><option value="">Carregando...</option></select>
                 </div>
 
                 <div class="store-format-card">
                   <small>CADASTRO INTELIGENTE</small>
-                  <p>Você pode misturar linhas com e sem categoria. O sistema preserva as categorias informadas individualmente.</p>
+                  <p>No seletor acima, edite produtos, ignorados, apelidos de lojas e regras do seu perfil.</p>
                 </div>
               </aside>
             </div>
 
             <footer class="store-add-actionbar">
-              <span>Os registros serão salvos na memória compartilhada do sistema</span>
+              <span>Os registros serão salvos somente no perfil atual</span>
               <button type="button" class="store-save-btn" id="saveBtn" onclick="salvarLoja()" data-i18n="btnSave">Salvar lojas</button>
             </footer>
           </section>
@@ -4375,9 +4375,9 @@ body.tour-active {
   </div>
 
   <div class="modal-overlay" id="modalHelp"><div class="modal" style="width:450px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalHelp')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="helpTitle">Como obter sua lista</h3><div class="modal-info-card"><ol class="help-list" data-i18n="helpInst"><li>Vá em <b>Avatar</b> -> <b>Outfit</b></li><li>Clique na aba <b>Wearing</b></li><li>Clique em <b>Show additional information</b> (ícone de engrenagem no final da lista)</li><li>Selecione <b>Copy to clipboard</b></li></ol></div><div class="modal-actions" style="margin-top: 20px;"><button type="button" class="btn btn-secondary" style="width: 100%;" onclick="fecharModal('modalHelp')" data-i18n="helpOk">Entendi</button></div></div></div>
-  <div class="modal-overlay" id="modalTips"><div class="modal" style="width:450px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalTips')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="tipsTitle">Dicas Úteis</h3><div class="modal-info-card"><ul class="help-list" data-i18n="tipsInst" style="list-style-type: none; padding-left: 0;"><li>Ao gerar o Stylecard, se houver algum item que você não deseja incluir no resultado final, basta alterar o botão para <b>NO</b> para removê-lo ou <b>IGNORE</b> para ignorá-lo em ambos os perfis nas próximas gerações. Depois clique em "Atualizar Ordem".</li></ul></div><div class="modal-actions" style="margin-top: 20px;"><button type="button" class="btn btn-secondary" style="width: 100%;" onclick="fecharModal('modalTips')" data-i18n="tipsOk">Entendi</button></div></div></div>
+  <div class="modal-overlay" id="modalTips"><div class="modal" style="width:450px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalTips')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="tipsTitle">Dicas Úteis</h3><div class="modal-info-card"><ul class="help-list" data-i18n="tipsInst" style="list-style-type: none; padding-left: 0;"><li>Ao gerar o Stylecard, se houver algum item que você não deseja incluir no resultado final, basta alterar o botão para <b>NO</b> para removê-lo ou <b>IGNORE</b> para ignorá-lo neste perfil. Depois clique em "Atualizar Ordem".</li></ul></div><div class="modal-actions" style="margin-top: 20px;"><button type="button" class="btn btn-secondary" style="width: 100%;" onclick="fecharModal('modalTips')" data-i18n="tipsOk">Entendi</button></div></div></div>
   <div class="modal-overlay" id="modalAdminAuth"><div class="modal" style="width:350px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalAdminAuth')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 style="color: var(--text-main);" data-i18n="titleAdmin">Área Admin</h3><p data-i18n="descAdmin">Acesso restrito</p><input type="password" autocomplete="current-password" id="adminPassInput" data-i18n="phPassAdmin" placeholder="Senha Mestre" onkeydown="if(event.key === 'Enter') verificarSenhaAdmin()"><div class="modal-actions"><button type="button" class="btn btn-secondary" style="width:100%" onclick="verificarSenhaAdmin()" data-i18n="btnAuthAdmin">Autenticar</button></div></div></div>
-  <div class="modal-overlay" id="modalAdminSettings"><div class="modal" style="width:450px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalAdminSettings')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="titleAdminSettings">Configurar Perfis</h3><select id="configProfileSelect" onchange="carregarConfigPerfil()"><option value="P1" data-i18n="optP1">Slot 1</option><option value="P2" data-i18n="optP2">Slot 2</option></select><div class="preview-avatar"><img id="configAvatarPreview" src="https://api.dicebear.com/7.x/lorelei/svg?seed=Saori&amp;backgroundColor=ffb6c1" alt="Avatar selecionado"></div><label style="align-self: flex-start; margin-bottom: 5px;" data-i18n="lblSelAvatar">Avatar:</label><div class="avatar-grid" id="avatarGridList"></div><label style="align-self: flex-start; margin-bottom: 5px;" data-i18n="lblNamePerfil">Nome:</label><input type="text" id="configProfileName" data-i18n="phNamePerfil" placeholder="Ex: Saori Suki"><label style="align-self: flex-start; margin-bottom: 5px;" data-i18n="lblTrava">Senha:</label><input type="password" id="configProfilePass" autocomplete="new-password" data-i18n="phPass" placeholder="Vazio = desativado"><div class="modal-actions"><button type="button" class="btn btn-secondary" id="btnSaveConfig" style="width:100%" onclick="salvarConfigPerfil()" data-i18n="btnSaveConfig">Salvar Configuração</button></div></div></div>
+  <div class="modal-overlay" id="modalAdminSettings"><div class="modal" style="width:450px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalAdminSettings')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="titleAdminSettings">Configurar Perfis</h3><select id="configProfileSelect" onchange="carregarConfigPerfil()"><option value="P1" data-i18n="optP1">Slot 1</option><option value="P2" data-i18n="optP2">Slot 2</option></select><div class="preview-avatar"><img id="configAvatarPreview" src="https://api.dicebear.com/7.x/lorelei/svg?seed=Saori&amp;backgroundColor=ffb6c1" alt="Avatar selecionado"></div><label style="align-self: flex-start; margin-bottom: 5px;" data-i18n="lblSelAvatar">Avatar:</label><div class="avatar-grid" id="avatarGridList"></div><label style="align-self: flex-start; margin-bottom: 5px;" data-i18n="lblNamePerfil">Nome:</label><input type="text" id="configProfileName" data-i18n="phNamePerfil" placeholder="Ex: Saori Suki"><label style="align-self: flex-start; margin-bottom: 5px;" data-i18n="lblTrava">Senha:</label><input type="password" id="configProfilePass" autocomplete="new-password" data-i18n="phPass" placeholder="Vazio para manter"><div class="modal-actions"><button type="button" class="btn btn-secondary" id="btnSaveConfig" style="width:100%" onclick="salvarConfigPerfil()" data-i18n="btnSaveConfig">Salvar Configuração</button></div></div></div>
   <div class="modal-overlay" id="modalProfileAuth"><div class="modal" style="width:350px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalProfileAuth')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 style="color: var(--text-main);" id="authTitle" data-i18n="titleAuthPerfil">Acesso Restrito</h3><p data-i18n="descAuthPerfil">Digite a senha.</p><input type="password" autocomplete="current-password" id="profilePassInput" data-i18n="phPassPerfil" placeholder="Senha do Perfil"><div class="modal-actions"><button type="button" class="btn btn-secondary" style="width:100%" onclick="verificarSenhaPerfil()" data-i18n="btnEnterAuth">Entrar</button></div></div></div>
   <div class="modal-overlay" id="modalEdit"><div class="modal" style="width:400px; min-height:auto;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalEdit')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 id="titleEdit" data-i18n="titleEdit">Editar Loja</h3><p id="editName" style="color:var(--text-main); font-weight: bold; font-size: 14px; margin-bottom: 15px;"></p><input type="text" id="editSlurl" data-i18n="phLink" placeholder="Link SLURL"><input type="text" id="editTag" data-i18n="phTag" placeholder="Tag"><div class="modal-actions"><button type="button" class="btn btn-secondary" id="saveEditBtn" onclick="salvarEdicao()" data-i18n="btnUpdateEdit">Atualizar</button></div></div></div>
   <div class="modal-overlay" id="modalConfirm"><div class="modal"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalConfirm')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 style="color: var(--tomato);" id="titleWarn" data-i18n="titleWarn">Atenção</h3><p id="descWarn"></p><div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="fecharModal('modalConfirm')" data-i18n="btnCancel">Cancelar</button><button type="button" class="btn btn-secondary" onclick="continuarDownloadNotecard_()" id="btnForceDown" data-i18n="btnForceDown">Sim, Baixar</button></div></div></div>
@@ -4386,7 +4386,7 @@ body.tour-active {
   <div class="modal-overlay" id="modalSuccess"><div class="modal" style="width:350px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalSuccess')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 style="color: var(--mmc-green);" id="titleSuccess" data-i18n="titleSuccess">Sucesso</h3><p id="successMsg" style="margin-bottom: 25px;"></p><div class="modal-actions"><button type="button" class="btn btn-secondary" style="width: 100%;" onclick="fecharModal('modalSuccess')" data-i18n="btnOkSuccess">OK</button></div></div></div>
   <div class="modal-overlay" id="modalDiscordShare"><div class="modal" style="width:500px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalDiscordShare')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3>Enviar para Discord</h3><p>Informe o nome do shape e o link da imagem para enviar o Stylecard ao canal.</p><label class="discord-name-label" for="discordShapeName">Nome do shape</label><input type="text" id="discordShapeName" maxlength="100" placeholder="Shok - NAME Shape [Lel NAME]" onkeydown="if(event.key === 'Enter') document.getElementById('discordGyazoLink').focus()"><label class="discord-name-label is-second" for="discordGyazoLink">Gyazo Link</label><input type="url" id="discordGyazoLink" maxlength="500" placeholder="Cole aqui o link do Gyazo" inputmode="url" onkeydown="if(event.key === 'Enter') enviarNotecardDiscord()"><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-success" id="discordSubmitBtn" style="width:100%;" onclick="enviarNotecardDiscord()">Enviar arquivo</button></div></div></div>
   <div class="modal-overlay" id="modalIgnored"><div class="modal" style="width:700px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharModal('modalIgnored')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="ignoredTitle">Itens ignorados</h3><p data-i18n="ignoredDesc">Confira os itens removidos automaticamente e o motivo.</p><div class="ignored-list" id="ignoredList"></div><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-secondary" style="width:100%;" onclick="fecharModal('modalIgnored')" data-i18n="btnOk">OK</button></div></div></div>
-  <div class="modal-overlay" id="modalLearnCorrections"><div class="modal" style="width:700px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="cancelarAprendizadoCorrecoes()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="learnCorrectionTitle">Memorizar correções?</h3><p data-i18n="learnCorrectionDesc">As correções comuns pertencem ao perfil atual; IGNORE vale para ambos os perfis. Deseja salvar?</p><div class="ignored-list" id="learnCorrectionsList"></div><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-secondary" onclick="cancelarAprendizadoCorrecoes()" data-i18n="learnCorrectionNo">Não</button><button type="button" class="btn btn-success" id="saveCorrectionsBtn" onclick="confirmarAprendizadoCorrecoes()" data-i18n="learnCorrectionYes">Sim, memorizar</button></div></div></div>
+  <div class="modal-overlay" id="modalLearnCorrections"><div class="modal" style="width:700px;"><button type="button" class="close-btn" aria-label="Fechar" onclick="cancelarAprendizadoCorrecoes()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 data-i18n="learnCorrectionTitle">Memorizar correções?</h3><p data-i18n="learnCorrectionDesc">Salvar as correções somente neste perfil?</p><div class="ignored-list" id="learnCorrectionsList"></div><div class="modal-actions" style="margin-top:20px;"><button type="button" class="btn btn-secondary" onclick="cancelarAprendizadoCorrecoes()" data-i18n="learnCorrectionNo">Não</button><button type="button" class="btn btn-success" id="saveCorrectionsBtn" onclick="confirmarAprendizadoCorrecoes()" data-i18n="learnCorrectionYes">Sim, memorizar</button></div></div></div>
   <div class="modal-overlay" id="modalProcessingSummary"><div class="modal processing-summary-modal"><button type="button" class="close-btn" aria-label="Fechar" onclick="fecharResumoProcessamento_()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><h3 id="processingSummaryTitle">Pronto para usar.</h3><p id="processingSummaryIntro">O painel começa curto. Abra apenas a informação que deseja conferir.</p><div class="processing-summary-overview" id="processingSummaryOverview"><strong>Stylecard pronto</strong><div class="processing-summary-stats" id="processingSummaryStats"></div></div><div class="processing-summary-sections" id="processingSummarySections"></div><div class="modal-actions processing-summary-actions"><button type="button" class="btn btn-secondary processing-summary-continue" onclick="fecharResumoProcessamento_()">Continuar</button></div></div></div>
 
   <div class="modal-overlay" id="modalFinalizeStylecard">
@@ -4450,8 +4450,9 @@ body.tour-active {
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwXGfjjtVz_hRiIDNJvOlCYcSEO1MdcNLxxfH22r7zlAAEUrhqs9vhOu_ocECZ4C8pipw/exec";
-    const STYLECARD_ORDER = ["HEAD", "FACE SKIN", "FACE OVERLAY", "SKIN OVERLAY", "BODY", "BODY SKIN", "BODY OVERLAY", "FACE ADDON", "BEARD", "EYES", "LASHES", "HAIRBASE", "HAIR", "DEFORMS", "TATTOO", "BODY ADDON", "BODY HAIR", "MAKEUP", "NAILS", "SPANKER", "ACESSORIES", "CLOTHING", "?"];
+    // No Apps Script a API é nativa. Apenas em hospedagem externa, defina a URL /exec da nova implantação.
+    const API_URL = "";
+    let STYLECARD_ORDER = [];
     function indiceCategoria_(v) { if (v === "?") return 9999; const i = STYLECARD_ORDER.indexOf(v); return i < 0 ? 1000 : i; }
     const SHAPE_HEAD_PARAM_IDS = new Set([
       "1", "2", "4", "5", "6", "7", "8", "10", "11", "12", "13", "14", "15", "17", "18", "19",
@@ -4466,28 +4467,9 @@ body.tour-active {
     const GABRIEL_PROFILE_AVATAR = "https://api.dicebear.com/7.x/adventurer/svg?seed=Gabriel&backgroundColor=add8e6";
 
     let profileConfigs = {
-      "P1": { name: "Saori", avatar: "https://api.dicebear.com/7.x/lorelei/svg?seed=Saori&backgroundColor=ffb6c1", hasPassword: false },
-      "P2": { name: "Gabriel", avatar: GABRIEL_PROFILE_AVATAR, hasPassword: false }
+      "P1": { name: "Saori", avatar: "https://api.dicebear.com/7.x/lorelei/svg?seed=Saori&backgroundColor=ffb6c1", hasPassword: true },
+      "P2": { name: "Gabriel", avatar: GABRIEL_PROFILE_AVATAR, hasPassword: true }
     };
-    try { localStorage.removeItem('mmc_profiles'); } catch (_) { /* armazenamento indisponivel */ }
-
-    // Compatibilidade com configuracoes antigas: o antigo avatar de Convidado
-    // pode estar salvo em Config_V2 para P2. Nunca substituir Gabriel por ele.
-    function corrigirAvatarLegadoGabriel_(config) {
-      if (!config || typeof config !== 'object') return config;
-      const gabriel = config.P2;
-      if (gabriel && typeof gabriel === 'object') {
-        const imagem = String(gabriel.avatar || '');
-        if (!imagem || /(?:[?&])seed=GuestUser(?:&|$)/i.test(imagem)) {
-          gabriel.avatar = GABRIEL_PROFILE_AVATAR;
-        }
-        if (/^(Convidado|Guest)$/i.test(String(gabriel.name || '').trim())) {
-          gabriel.name = 'Gabriel';
-        }
-      }
-      return config;
-    }
-
     function renderProfiles() {
       ['P1', 'P2'].forEach(id => {
          if(profileConfigs[id]) {
@@ -4507,7 +4489,6 @@ body.tour-active {
     let currentSelectedAvatarUrl = "";
     let activeProfileID = null;
     let sessionToken = "";
-    let ultimaAssociacaoOrdenada = [];
     let activeProfileElement = null;
     let profileOpening = false;
     let profileLoginPending = false;
@@ -4518,13 +4499,7 @@ body.tour-active {
     let pendingStoreAction = "";
     let storeActionPasswordMemory = "";
     let ignoredItems = [];
-    let generatedUnknownItems = [];
-    let generatedBaselineBlocks = [];
-    let correctionsToLearn = [];
-    let pendingUnwrittenCorrections = [];
     let savingCorrectionsNow = false;
-    let handledCorrectionKeys = new Set();
-    let pendingLearningAfterSummary = false;
     let lastProcessingSummary = null;
     let shapeMergeFiles = { head: null, bodies: [] };
     let shapeMergeMode_ = 'female';
@@ -4574,7 +4549,7 @@ body.tour-active {
         view: 'stylecard',
         selector: '.transform-typographic',
         title: 'Três etapas rápidas',
-        copy: '<strong>Gerar</strong> cria o Stylecard. <strong>Atualizar</strong> reorganiza o conteúdo depois das suas edições. <strong>Finalizar</strong> reúne Stylecard, shapes e Gyazo em um ZIP e envia o Stylecard e o link ao Discord.',
+        copy: '<strong>Gerar</strong> cria o Stylecard. <strong>Atualizar</strong> salva as correções no perfil atual e reorganiza o conteúdo. <strong>Finalizar</strong> reúne Stylecard, shapes e Gyazo em um ZIP e envia o Stylecard e o link ao Discord.',
         padding: 14
       },
       {
@@ -5387,6 +5362,7 @@ body.tour-active {
         if (typeof google !== 'undefined' && google.script && google.script.run) {
           return await shokChamadaNativa_(payload);
         }
+        if(!API_URL) throw new Error('SHOK: Abra o link do app publicado pelo Apps Script ou configure API_URL no HTML externo.');
         const response = await fetch(API_URL, {
           method: 'POST',
           body: JSON.stringify(payload),
@@ -5404,12 +5380,13 @@ body.tour-active {
 
     window.onload = async () => {
       ativarLinksStylecard_();
+      ouvirEditor_();
       aplicarInterfacePortuguesa_();
       renderizarCorposShape_();
       atualizarShapeMergeControles_();
       try {
         const dbConfigs = await callApi('getProfilesConfig', {}, null);
-        profileConfigs = corrigirAvatarLegadoGabriel_(dbConfigs);
+        profileConfigs = dbConfigs;
         renderProfiles();
       } catch (error) {
         // Os dois perfis ja estao na tela, com os seus avatares corretos.
@@ -5419,27 +5396,12 @@ body.tour-active {
       }
     }
 
-    // Compatibilidade durante a atualização: a API antiga devolve "SUCCESS";
-    // a API atual devolve { token, perfil }. A ausência de token NÃO significa
-    // necessariamente que a sessão expirou. Não aceitar respostas arbitrárias.
     async function iniciarSessaoPerfil(password) {
-      const perfilSolicitado = activeProfileID;
-      const resposta = await callApi('loginProfile', {
-        id: perfilSolicitado,
-        password: password || ''
-      });
-      if (resposta && typeof resposta === 'object' &&
-          typeof resposta.token === 'string' && resposta.token &&
-          resposta.perfil === perfilSolicitado) {
-        sessionToken = resposta.token;
-      } else if (resposta === 'SUCCESS') {
-        // A API anterior não cria tokens; mantém login antigo funcionando.
-        // Depois de implantar o Code.gs atualizado, o login passa a usar token.
-        sessionToken = '';
-        console.warn('SHOK: a API publicada ainda responde no formato antigo. Atualize a implantação do Code.gs para ativar a memória por perfil.');
-      } else {
+      const id=activeProfileID;
+      const r=await callApi('loginProfile',{id,password:password||''});
+      if(!r||r.versao!==6||r.perfil!==id||id!==activeProfileID||typeof r.token!=='string'||!r.token)
         throw new Error('PROFILE_LOGIN_RESPONSE_INVALID');
-      }
+      sessionToken=r.token;
       executarAnimacaoNetflix();
     }
 
@@ -5447,6 +5409,10 @@ body.tour-active {
       if (profileOpening || profileLoginPending || !profileConfigs[id] || !['P1','P2'].includes(id)) return;
       profileLoginPending = true; // Primeiro clique ativa o login; impede requisicoes duplicadas.
       activeProfileID = id;
+      ignoredItems=[];lojasRegistradas=[];editorMem_=null;originais_=[];trilha_=[];ultimoTexto_='';
+      adminPasswordMemory=storeActionPasswordMemory='';
+      ['inputList','outputList','fastInput','searchInput','editSlurl','editTag','configProfilePass'].forEach(k=>document.getElementById(k).value='');
+      atualizarContadorIgnorados_();
       activeProfileElement = element;
       sessionToken = '';
       element.classList.add('loading');
@@ -5545,7 +5511,7 @@ body.tour-active {
         profileConfigs[id] = {
           name: name,
           avatar: currentSelectedAvatarUrl,
-          hasPassword: pass.trim() !== ""
+          hasPassword: true
         };
         renderProfiles();
         fecharModal('modalAdminSettings');
@@ -5558,8 +5524,8 @@ body.tour-active {
     }
 
     const i18n = {
-      pt: { brandTitle: "SHOK | Stylecard System", guest: "Convidado", langBtn: "Language", teachBtn: "🧠 Ensinar Padrão", teachTitle: "Ensinar Padrão (IA Local)", teachDesc: "O sistema errou? Cole o pedaço do texto que identifica o item e associe ao nome correto da loja e botão.", teachLblGatilho: "Gatilho (Ex: T1S - NEW FACE)", teachLblLoja: "Nome Correto da Loja", teachLblCat: "Categoria Correta (Botão)", btnSaveTeach: "Salvar Padrão", helpBtn: "Ajuda", helpTitle: "Como obter sua lista", helpInst: "<li>Vá em <b>Avatar</b> -> <b>Outfit</b></li><li>Clique na aba <b>Wearing</b></li><li>Clique em <b>Show additional information</b> (ícone de engrenagem no final da lista)</li><li>Selecione <b>Copy to clipboard</b></li>", helpOk: "Entendi", tipsBtn: "Tips", tipsTitle: "Dicas Úteis", tipsInst: "<li>Ao gerar o Stylecard, se houver algum item que você não deseja incluir no resultado final, basta alterar o botão para <b>NO</b> para removê-lo, ou <b>IGNORE</b> para ignorá-lo nos dois perfis em futuras listas. Depois clique em \"Atualizar Ordem\".</li>", tipsOk: "Entendi", modalLangTitle: "Alterar Idioma", btnDb: "Lojas Registradas", btnAdd: "+ Adicionar Loja", lblInput: "Entrada (Inventário)", phInput: "Cole a lista de itens aqui...", lblOutput: "Resultado (Notecard)", phOutput: "O resultado sairá aqui...", btnGen: "Gerar Stylecard", btnUpdate: "Atualizar Ordem", btnDown: "Baixar TXT", titleDb: "Lojas Registradas", phSearchStore: "Buscar loja...", btnDelAll: "Apagar Tudo", btnBackup: "Backup", titleAdd: "Registrar Lojas", formatAdd: "Formato Múltiplo: <b>LOJA = SLURL = TAG</b>", tagMixed: "Nenhuma Tag (Deixar Mista)", btnSave: "Salvar", titleEdit: "Editar Loja", phLink: "Link SLURL", phTag: "Tag", titleWarn: "Atenção", descWarn: "Detectei <b style='color:#cdb8ff; font-size:15px;'>{n}</b> item(s) marcados como indefinidos (?). Sugiro que edite e atualize a lista antes de baixar.<br><br><b>DICA:</b> Substitua o \"<b>?</b>\" por <b>NO</b> e clique em <b>Atualizar Ordem</b> para deletá-los.<br><br>Deseja baixar mesmo assim?", btnCancel: "Cancelar", btnForceDown: "Sim, Baixar", alertTitle: "Aviso", btnOk: "OK", titlePassWipe: "Zerar Banco de Dados", descPassWipe: "Isso apagará todas as lojas. Digite a senha para confirmar.", phPassAdmin: "Senha de Segurança", btnConfirmDel: "Confirm Exclusão", titleSuccess: "Sucesso", btnOkSuccess: "OK", titleAdmin: "Área Admin", descAdmin: "Acesso restrito", btnAuthAdmin: "Autenticar", titleAdminSettings: "Configurar Perfis", optP1: "Slot 1 (Esquerda)", optP2: "Slot 2 (Meio)", lblSelAvatar: "Selecione um Avatar:", lblNamePerfil: "Nome do Perfil:", phNamePerfil: "Ex: Saori Suki", lblTrava: "Trava de Segurança:", phPass: "Digite uma senha (vazio = desativado)", btnSaveConfig: "Salvar Configuração", titleAuthPerfil: "Acesso Restrito", descAuthPerfil: "Digite a senha para acessar este perfil.", phPassPerfil: "Senha do Perfil", btnEnterAuth: "Entrar", msgSaved: "{n} loja(s) processada(s) com sucesso!", msgUpdated: "Loja atualizada com sucesso!", msgDeleted: "Loja removida com sucesso!", msgWiped: "Banco de dados zerado com sucesso!", errEmptyInp: "Cole a lista do seu inventário primeiro.", errFormat: "Cole pelo menos uma loja válida para salvar.", errEmptyDb: "O banco de dados já está vazio.", errPass: "Senha incorreta!", errNoGen: "Gere o Stylecard primeiro.", errNoDown: "Não há nada para baixar.", errAskPass: "Digite a senha para prosseguir.", statusGen: "PROCESSANDO...", askDel: "Apagar a loja {n}?", mixed: "Mista", btnUpdateEdit: "Atualizar", msgLearned: "Padrão aprendido com sucesso! O sistema o reconhecerá a partir de agora." },
-      en: { brandTitle: "SHOK | Stylecard System", guest: "Guest", langBtn: "Idioma", teachBtn: "🧠 Teach Pattern", teachTitle: "Teach Pattern (Local AI)", teachDesc: "Did the system make a mistake? Paste the snippet that identifies the item and associate it with the correct store name and button.", teachLblGatilho: "Trigger (Ex: T1S - NEW FACE)", teachLblLoja: "Correct Store Name", teachLblCat: "Correct Category (Button)", btnSaveTeach: "Save Pattern", helpBtn: "Help", helpTitle: "How to get your list", helpInst: "<li>Go to <b>Avatar</b> -> <b>Outfit</b></li><li>Click on the <b>Wearing</b> tab</li><li>Click on <b>Show additional information</b> (gear icon at the bottom of the list)</li><li>Select <b>Copy to clipboard</b></li>", helpOk: "Got it", tipsBtn: "Tips", tipsTitle: "Useful Tips", tipsInst: "<li>When generating the Stylecard, if there is an item you do not want to include in the final result, change the button to <b>NO</b> to remove it, or <b>IGNORE</b> to ignore it in both profiles in future lists. Then click \"Update Order\".</li>", tipsOk: "Got it", modalLangTitle: "Change Language", btnDb: "Registered Stores", btnAdd: "+ Add Store", lblInput: "Input (Inventory)", phInput: "Paste your item list here...", lblOutput: "Result (Notecard)", phOutput: "The result will appear here...", btnGen: "Generate Stylecard", btnUpdate: "Update Order", btnDown: "Download TXT", titleDb: "Registered Stores", phSearchStore: "Search store...", btnDelAll: "Delete All", btnBackup: "Backup", titleAdd: "Register Stores", formatAdd: "Multiple Format: <b>STORE = SLURL = TAG</b>", tagMixed: "No Tag (Leave Mixed)", btnSave: "Save", titleEdit: "Edit Store", phLink: "SLURL Link", phTag: "Tag", titleWarn: "Warning", descWarn: "Detected <b style='color:#cdb8ff; font-size:15px;'>{n}</b> item(s) marked as undefined (?). It is highly recommended to edit and update the list before downloading.<br><br><b>TIP:</b> Replace \"<b>?</b>\" with <b>NO</b> and click <b>Update Order</b> to delete them.<br><br>Download anyway?", btnCancel: "Cancel", btnForceDown: "Yes, Download", alertTitle: "Notice", btnOk: "OK", titlePassWipe: "Wipe Database", descPassWipe: "This will delete all stores. Enter the password to confirm.", phPassAdmin: "Security Password", btnConfirmDel: "Confirm Deletion", titleSuccess: "Success", btnOkSuccess: "OK", titleAdmin: "Admin Area", descAdmin: "Restricted Access", btnAuthAdmin: "Authenticate", titleAdminSettings: "Configure Profiles", optP1: "Slot 1 (Left)", optP2: "Slot 2 (Middle)", lblSelAvatar: "Select an Avatar:", lblNamePerfil: "Profile Name:", phNamePerfil: "e.g., Saori Suki", lblTrava: "Security Lock:", phPass: "Enter a password (empty = disabled)", btnSaveConfig: "Save Configuration", titleAuthPerfil: "Restricted Access", descAuthPerfil: "Enter the password to access this profile.", phPassPerfil: "Profile Password", btnEnterAuth: "Enter", msgSaved: "{n} store(s) processed successfully!", msgUpdated: "Store updated successfully!", msgDeleted: "Store removed successfully!", msgWiped: "Database wiped successfully!", errEmptyInp: "Paste your inventory list first.", errFormat: "Paste at least one valid store to save.", errEmptyDb: "The database is already empty.", errPass: "Incorrect password!", errNoGen: "Generate the Stylecard first.", errNoDown: "There is nothing to download.", errAskPass: "Enter the password to proceed.", statusGen: "PROCESSING...", askDel: "Delete store {n}?", mixed: "Mixed", btnUpdateEdit: "Update", msgLearned: "Pattern successfully learned! The system will recognize it from now on." }
+      pt: { brandTitle: "SHOK | Stylecard System", guest: "Convidado", langBtn: "Language", teachBtn: "🧠 Ensinar Padrão", teachTitle: "Ensinar Padrão (IA Local)", teachDesc: "O sistema errou? Cole o pedaço do texto que identifica o item e associe ao nome correto da loja e botão.", teachLblGatilho: "Gatilho (Ex: T1S - NEW FACE)", teachLblLoja: "Nome Correto da Loja", teachLblCat: "Categoria Correta (Botão)", btnSaveTeach: "Salvar Padrão", helpBtn: "Ajuda", helpTitle: "Como obter sua lista", helpInst: "<li>Vá em <b>Avatar</b> -> <b>Outfit</b></li><li>Clique na aba <b>Wearing</b></li><li>Clique em <b>Show additional information</b> (ícone de engrenagem no final da lista)</li><li>Selecione <b>Copy to clipboard</b></li>", helpOk: "Entendi", tipsBtn: "Tips", tipsTitle: "Dicas Úteis", tipsInst: "<li>Ao gerar o Stylecard, se houver algum item que você não deseja incluir no resultado final, basta alterar o botão para <b>NO</b> para removê-lo, ou <b>IGNORE</b> para ignorá-lo neste perfil. Depois clique em \"Atualizar Ordem\".</li>", tipsOk: "Entendi", modalLangTitle: "Alterar Idioma", btnDb: "Lojas Registradas", btnAdd: "+ Adicionar Loja", lblInput: "Entrada (Inventário)", phInput: "Cole a lista de itens aqui...", lblOutput: "Resultado (Notecard)", phOutput: "O resultado sairá aqui...", btnGen: "Gerar Stylecard", btnUpdate: "Atualizar Ordem", btnDown: "Baixar TXT", titleDb: "Lojas Registradas", phSearchStore: "Buscar loja...", btnDelAll: "Apagar Tudo", btnBackup: "Backup", titleAdd: "Registrar Lojas", formatAdd: "Formato Múltiplo: <b>LOJA = SLURL = TAG</b>", tagMixed: "Nenhuma Tag (Deixar Mista)", btnSave: "Salvar", titleEdit: "Editar Loja", phLink: "Link SLURL", phTag: "Tag", titleWarn: "Atenção", descWarn: "Detectei <b style='color:#cdb8ff; font-size:15px;'>{n}</b> item(s) marcados como indefinidos (?). Sugiro que edite e atualize a lista antes de baixar.<br><br><b>DICA:</b> Substitua o \"<b>?</b>\" por <b>NO</b> e clique em <b>Atualizar Ordem</b> para deletá-los.<br><br>Deseja baixar mesmo assim?", btnCancel: "Cancelar", btnForceDown: "Sim, Baixar", alertTitle: "Aviso", btnOk: "OK", titlePassWipe: "Zerar Banco de Dados", descPassWipe: "Isso apagará as lojas deste perfil. Digite a senha para confirmar.", phPassAdmin: "Senha de Segurança", btnConfirmDel: "Confirm Exclusão", titleSuccess: "Sucesso", btnOkSuccess: "OK", titleAdmin: "Área Admin", descAdmin: "Acesso restrito", btnAuthAdmin: "Autenticar", titleAdminSettings: "Configurar Perfis", optP1: "Slot 1 (Esquerda)", optP2: "Slot 2 (Meio)", lblSelAvatar: "Selecione um Avatar:", lblNamePerfil: "Nome do Perfil:", phNamePerfil: "Ex: Saori Suki", lblTrava: "Trava de Segurança:", phPass: "Nova senha ou vazio para manter", btnSaveConfig: "Salvar Configuração", titleAuthPerfil: "Acesso Restrito", descAuthPerfil: "Digite a senha para acessar este perfil.", phPassPerfil: "Senha do Perfil", btnEnterAuth: "Entrar", msgSaved: "{n} loja(s) processada(s) com sucesso!", msgUpdated: "Loja atualizada com sucesso!", msgDeleted: "Loja removida com sucesso!", msgWiped: "Banco de dados zerado com sucesso!", errEmptyInp: "Cole a lista do seu inventário primeiro.", errFormat: "Cole pelo menos uma loja válida para salvar.", errEmptyDb: "O banco de dados já está vazio.", errPass: "Senha incorreta!", errNoGen: "Gere o Stylecard primeiro.", errNoDown: "Não há nada para baixar.", errAskPass: "Digite a senha para prosseguir.", statusGen: "PROCESSANDO...", askDel: "Apagar a loja {n}?", mixed: "Mista", btnUpdateEdit: "Atualizar", msgLearned: "Padrão aprendido com sucesso! O sistema o reconhecerá a partir de agora." },
+      en: { brandTitle: "SHOK | Stylecard System", guest: "Guest", langBtn: "Idioma", teachBtn: "🧠 Teach Pattern", teachTitle: "Teach Pattern (Local AI)", teachDesc: "Did the system make a mistake? Paste the snippet that identifies the item and associate it with the correct store name and button.", teachLblGatilho: "Trigger (Ex: T1S - NEW FACE)", teachLblLoja: "Correct Store Name", teachLblCat: "Correct Category (Button)", btnSaveTeach: "Save Pattern", helpBtn: "Help", helpTitle: "How to get your list", helpInst: "<li>Go to <b>Avatar</b> -> <b>Outfit</b></li><li>Click on the <b>Wearing</b> tab</li><li>Click on <b>Show additional information</b> (gear icon at the bottom of the list)</li><li>Select <b>Copy to clipboard</b></li>", helpOk: "Got it", tipsBtn: "Tips", tipsTitle: "Useful Tips", tipsInst: "<li>When generating the Stylecard, if there is an item you do not want to include in the final result, change the button to <b>NO</b> to remove it, or <b>IGNORE</b> to ignore it in this profile. Then click \"Update Order\".</li>", tipsOk: "Got it", modalLangTitle: "Change Language", btnDb: "Registered Stores", btnAdd: "+ Add Store", lblInput: "Input (Inventory)", phInput: "Paste your item list here...", lblOutput: "Result (Notecard)", phOutput: "The result will appear here...", btnGen: "Generate Stylecard", btnUpdate: "Update Order", btnDown: "Download TXT", titleDb: "Registered Stores", phSearchStore: "Search store...", btnDelAll: "Delete All", btnBackup: "Backup", titleAdd: "Register Stores", formatAdd: "Multiple Format: <b>STORE = SLURL = TAG</b>", tagMixed: "No Tag (Leave Mixed)", btnSave: "Save", titleEdit: "Edit Store", phLink: "SLURL Link", phTag: "Tag", titleWarn: "Warning", descWarn: "Detected <b style='color:#cdb8ff; font-size:15px;'>{n}</b> item(s) marked as undefined (?). It is highly recommended to edit and update the list before downloading.<br><br><b>TIP:</b> Replace \"<b>?</b>\" with <b>NO</b> and click <b>Update Order</b> to delete them.<br><br>Download anyway?", btnCancel: "Cancel", btnForceDown: "Yes, Download", alertTitle: "Notice", btnOk: "OK", titlePassWipe: "Wipe Database", descPassWipe: "This will delete all stores. Enter the password to confirm.", phPassAdmin: "Security Password", btnConfirmDel: "Confirm Deletion", titleSuccess: "Success", btnOkSuccess: "OK", titleAdmin: "Admin Area", descAdmin: "Restricted Access", btnAuthAdmin: "Authenticate", titleAdminSettings: "Configure Profiles", optP1: "Slot 1 (Left)", optP2: "Slot 2 (Middle)", lblSelAvatar: "Select an Avatar:", lblNamePerfil: "Profile Name:", phNamePerfil: "e.g., Saori Suki", lblTrava: "Security Lock:", phPass: "Leave empty to keep password", btnSaveConfig: "Save Configuration", titleAuthPerfil: "Restricted Access", descAuthPerfil: "Enter the password to access this profile.", phPassPerfil: "Profile Password", btnEnterAuth: "Enter", msgSaved: "{n} store(s) processed successfully!", msgUpdated: "Store updated successfully!", msgDeleted: "Store removed successfully!", msgWiped: "Database wiped successfully!", errEmptyInp: "Paste your inventory list first.", errFormat: "Paste at least one valid store to save.", errEmptyDb: "The database is already empty.", errPass: "Incorrect password!", errNoGen: "Generate the Stylecard first.", errNoDown: "There is nothing to download.", errAskPass: "Enter the password to proceed.", statusGen: "PROCESSING...", askDel: "Delete store {n}?", mixed: "Mixed", btnUpdateEdit: "Update", msgLearned: "Pattern successfully learned! The system will recognize it from now on." }
     };
     Object.assign(i18n.pt, {
       langBtn: "Idioma",
@@ -5587,9 +5553,9 @@ body.tour-active {
       ignoredReasonTechnical: "Item técnico do viewer",
       ignoredReasonHud: "HUD técnico",
       ignoredReasonNo: "Regra marcada como NO",
-      ignoredReasonGlobal: "IGNORE: ignorado para Saori e Gabriel",
+      ignoredReasonProfile: "IGNORE neste perfil",
       learnCorrectionTitle: "Memorizar correções?",
-      learnCorrectionDesc: "As correções comuns pertencem ao perfil atual; IGNORE vale para ambos os perfis. Deseja salvar?",
+      learnCorrectionDesc: "Salvar as correções somente neste perfil?",
       learnCorrectionNo: "Não",
       learnCorrectionYes: "Sim, memorizar",
       learnCorrectionSaving: "SALVANDO...",
@@ -5624,7 +5590,7 @@ body.tour-active {
       ignoredReasonTechnical: "Technical viewer item",
       ignoredReasonHud: "Technical HUD",
       ignoredReasonNo: "Rule marked as NO",
-      ignoredReasonGlobal: "IGNORE: shared between both profiles",
+      ignoredReasonProfile: "IGNORE for this profile",
       learnCorrectionTitle: "Remember corrections?",
       learnCorrectionDesc: "Save these corrections to Google Sheets for future Stylecards?",
       learnCorrectionNo: "No",
@@ -5632,6 +5598,7 @@ body.tour-active {
       learnCorrectionSaving: "SAVING...",
       learnCorrectionSaved: "{n} correction(s) saved! The system will use this memory in future Stylecards."
     });
+    i18n.pt.tipsInst = '<li>Edite o resultado e clique em <b>Atualizar Ordem</b> para memorizar. NO e IGNORE removem o item apenas neste perfil.</li><li>Para ensinar uma marca use <b>STORE: TOP1SALON | T1S</b>. O apelido sai do texto final.</li><li>Em <b>Adicionar loja</b>, use o seletor para editar a memória, rever ignorados ou mudar regras.</li>';
     const currentLang = 'pt';
     function aplicarInterfacePortuguesa_() {
       document.documentElement.lang = 'pt-BR';
@@ -5652,7 +5619,7 @@ body.tour-active {
         HUD_TECNICO: 'ignoredReasonHud',
         REGRA_NO: 'ignoredReasonNo',
         PREFERENCIA_NO: 'ignoredReasonNo',
-        IGNORE_GLOBAL: 'ignoredReasonGlobal'
+        IGNORE_PERFIL: 'ignoredReasonProfile'
       };
       return chaves[motivo] ? t(chaves[motivo]) : (motivo || t('ignoredReasonTechnical'));
     }
@@ -5698,6 +5665,7 @@ body.tour-active {
     }
 
     function abrirEnvioDiscord() {
+      if(!prepararExportacao_())return;
       const conteudo = document.getElementById('outputList').value.trim();
       if (!conteudo) return alerta("Gere o notecard antes de enviá-lo para o Discord.");
 
@@ -5953,231 +5921,193 @@ body.tour-active {
       }
     }
 
-    function normalizarChaveProduto_(produto) {
-      return String(produto || '').replace(/\s+/g, ' ').trim().toUpperCase();
+    // A identidade vem de itensMeta e nunca é impressa no notecard.
+    const separador_ = '-'.repeat(60);
+    let gerando_ = false, ultimoTexto_ = '', trilha_ = [], originais_ = [];
+    function normalizarChaveProduto_(s){
+      return String(s||'').normalize('NFKC').replace(/[\u200b\ufeff]/g,'')
+        .replace(/[‘’ʼ]/g,"'").replace(/[–—‑]/g,'-').replace(/\s+/g,' ').trim().toUpperCase();
     }
-    function extrairCampoBloco_(bloco, campo) {
-      const match = String(bloco || '').match(
-        new RegExp('^' + campo + ':[ \\t]*([^\\r\\n]*)$', 'mi')
-      );
-      return match ? match[1].trim() : '';
-    }
-    function extrairBlocosNotecard_(texto) {
-      return String(texto || '')
-        .split('------------------------------------------------------------')
-        .filter(bloco => bloco.trim() !== '' && /PRODUCT NAME:/i.test(bloco))
-        .map((bloco, indice) => {
-          const conteudo = bloco.trim();
-          return {
-            botao: extrairCampoBloco_(conteudo, 'BUTTON NAME').toUpperCase() || '?',
-            produto: extrairCampoBloco_(conteudo, 'PRODUCT NAME'),
-            loja: extrairCampoBloco_(conteudo, 'STORE').toUpperCase(),
-            slurl: extrairCampoBloco_(conteudo, 'SLURL'),
-            info: extrairCampoBloco_(conteudo, 'INFO'),
-            indice: indice,
-            texto: '------------------------------------------------------------\n' + conteudo + '\n'
-          };
+    function lerBlocos_(txt){
+      const grupos=String(txt).replace(/\r\n?/g,'\n').split(/^[ \t]*-{5,}[ \t]*$/m).map(x=>x.trim()).filter(Boolean);
+      return grupos.map((grupo,i)=>{
+        const campos=['BUTTON NAME','PRODUCT NAME','STORE','SLURL','INFO'];
+        const linhas=grupo.split('\n').filter(x=>x.trim());
+        const erro='Confira o bloco '+(i+1)+'. Mantenha os cinco campos, um por linha, e o separador.';
+        if(linhas.length!==5)throw new Error(erro);
+        const v=campos.map((c,j)=>{
+          const m=linhas[j].match(new RegExp('^\\s*'+c+'\\s*:(.*)$','i'));
+          if(!m)throw new Error(erro);
+          return m[1].trim();
         });
-    }
-    function capturarIndefinidosGerados_(texto, metadata = []) {
-      const raw = extrairBlocosNotecard_(texto);
-      generatedBaselineBlocks = raw.map((b, i) => ({ ...b,
-        linhaOriginal: metadata[i] && metadata[i].linhaOriginal ? metadata[i].linhaOriginal : '',
-        linhasOriginais: metadata[i] && Array.isArray(metadata[i].linhasOriginais) ? metadata[i].linhasOriginais.slice() : [],
-        produtoBase: metadata[i] && metadata[i].produtoBase ? metadata[i].produtoBase : b.produto
-      }));
-      ultimaAssociacaoOrdenada = generatedBaselineBlocks.map(x => ({
-        linhaOriginal: x.linhaOriginal, linhasOriginais: x.linhasOriginais, produtoBase: x.produtoBase
-      }));
-      generatedUnknownItems = generatedBaselineBlocks.filter(b => b.botao === '?').map(b => ({
-        produto: b.produto, chaveProduto: normalizarChaveProduto_(b.produto)
-      }));
-      correctionsToLearn = [];
-      pendingUnwrittenCorrections = [];
-      handledCorrectionKeys = new Set();
-    }
-    function chaveCorrecao_(correcao) {
-      return [correcao.linhaOriginal || correcao.produtoOriginal,
-        normalizarChaveProduto_(correcao.produto), correcao.botao,
-        correcao.loja, correcao.slurl, correcao.info].join('|');
-    }
-    function similaridadeProduto_(a, b) {
-      const tokens = x => new Set(normalizarChaveProduto_(x).match(/[A-Z0-9]+/g) || []);
-      const A = tokens(a), B = tokens(b);
-      const comum = [...A].filter(x => B.has(x)).length;
-      return (A.size + B.size) ? 2 * comum / (A.size + B.size) : 0;
-    }
-    function mapearBlocosAOriginais_(blocos) {
-      const usados = new Set(), matched = Array(blocos.length).fill(-1);
-      // Primeiro, match exato: nao mistura versoes ou produtos de lojas diferentes.
-      blocos.forEach((b,i) => {
-        const candidatos = generatedBaselineBlocks.map((original,j) => ({original,j}))
-          .filter(v => !usados.has(v.j) && normalizarChaveProduto_(v.original.produto) === normalizarChaveProduto_(b.produto))
-          .sort((a,c) => Number(c.original.loja === b.loja) - Number(a.original.loja === b.loja)
-            || Math.abs(a.j - i) - Math.abs(c.j - i));
-        if (candidatos.length) { matched[i] = candidatos[0].j; usados.add(matched[i]); }
+        if(!v[1])throw new Error('Preencha PRODUCT NAME no bloco '+(i+1)+'.');
+        return {botao:v[0].toUpperCase()||'?',produto:v[1],loja:v[2]||'?',slurl:v[3],info:v[4]};
       });
-      blocos.forEach((b,i) => {
-        if (matched[i] !== -1) return;
-        const candidatos = generatedBaselineBlocks.map((original,j) => ({original,j,
-          score: similaridadeProduto_(original.produto, b.produto)
-            + (original.loja === b.loja ? .15 : 0)
-            + (original.botao === b.botao ? .08 : 0)
-        })).filter(v => !usados.has(v.j)).sort((a,c) => c.score - a.score);
-        if (candidatos.length && candidatos[0].score >= .60 &&
-            (candidatos.length === 1 || candidatos[0].score - candidatos[1].score > .08)) {
-          matched[i] = candidatos[0].j;
-          usados.add(matched[i]);
-        } else if (blocos.length === generatedBaselineBlocks.length &&
-                   generatedBaselineBlocks[i] && !usados.has(i)) {
-          matched[i] = i;
-          usados.add(i);
+    }
+    function montarTexto_(blocos){
+      if(!blocos.length)return '';
+      return blocos.map(b=>[separador_,'BUTTON NAME: '+b.botao,'PRODUCT NAME: '+b.produto,
+        'STORE: '+b.loja,'SLURL: '+b.slurl,'INFO: '+b.info].join('\n')).join('\n')+'\n'+separador_+'\n';
+    }
+    function definirSaida_(blocos,metas){
+      const output=document.getElementById('outputList');
+      ultimoTexto_=montarTexto_(blocos);
+      output.value=ultimoTexto_;
+      originais_=blocos.map((b,i)=>({base:{...b},meta:metas[i]||null}));
+      trilha_=originais_.map(x=>({origem:x,atual:x.base}));
+    }
+    // Edições dentro de um bloco acompanham o mesmo item, mesmo que o nome mude inteiro.
+    // Em colagens com vários blocos, só aceitamos vínculos únicos. Nunca usamos
+    // a posição para adivinhar a identidade de dois itens renomeados ao mesmo tempo.
+    function rastrear_(blocos){
+      const anteriores=trilha_;
+      const mesmo=(a,b)=>a.produto===b.produto&&a.loja===b.loja&&a.botao===b.botao&&a.info===b.info&&a.slurl===b.slurl;
+      const porNome=(a,b)=>normalizarChaveProduto_(a.produto)===normalizarChaveProduto_(b.produto);
+      if(blocos.length===anteriores.length){
+        let alterados=0;
+        for(let i=0;i<blocos.length;i++)if(!mesmo(blocos[i],anteriores[i].atual))alterados++;
+        if(alterados<2){
+          trilha_=blocos.map((b,i)=>({origem:anteriores[i].origem,atual:b}));return;
         }
+      }
+      const ocupadas=new Set(),refs=blocos.map(()=>null);
+      const candidatos=originais_.map(o=>({origem:o,atual:o.base}));
+      anteriores.forEach(x=>{
+        const idx=candidatos.findIndex(c=>c.origem===x.origem);
+        if(idx>=0)candidatos[idx]=x;
       });
-      return matched.map(i => i >= 0 ? generatedBaselineBlocks[i] : null);
+      for(const teste of [mesmo,(a,b)=>porNome(a,b)&&a.loja===b.loja,porNome]){
+        const propostas=new Map();
+        blocos.forEach((b,i)=>{
+          if(refs[i])return;
+          const opcoes=candidatos.filter(x=>!ocupadas.has(x.origem)&&teste(x.atual,b));
+          if(opcoes.length===1){
+            const o=opcoes[0].origem;
+            propostas.set(o,propostas.has(o)?null:i);
+          }
+        });
+        propostas.forEach((i,o)=>{if(i!==null){refs[i]=o;ocupadas.add(o);}});
+      }
+      trilha_=blocos.map((b,i)=>({origem:refs[i],atual:b}));
     }
-    function detectarCorrecoesMemorizaveis_(blocos, associacoes = mapearBlocosAOriginais_(blocos)) {
-      const vistos = new Set(), resultado = [];
-      blocos.forEach((bloco,i) => {
-        const base = associacoes[i];
-        if (!base || !base.produto || !bloco.produto) return;
-        const categoria = String(bloco.botao || '?').trim().toUpperCase();
-        if (categoria !== '?' && !/^[\p{L}\p{N} _+&\/-]{1,42}$/u.test(categoria)) return;
-        const alteracoes = [];
-        if (normalizarChaveProduto_(base.produto) !== normalizarChaveProduto_(bloco.produto)) alteracoes.push('Produto: ' + base.produto + ' → ' + bloco.produto);
-        if (base.botao !== categoria) alteracoes.push('Categoria: ' + base.botao + ' → ' + categoria);
-        if (base.loja !== bloco.loja) alteracoes.push('Loja: ' + (base.loja || '?') + ' → ' + (bloco.loja || '?'));
-        if (base.slurl !== bloco.slurl) alteracoes.push('SLURL atualizada');
-        if (base.info !== bloco.info) alteracoes.push('INFO: ' + (base.info || 'vazia') + ' → ' + (bloco.info || 'vazia'));
-        if (!alteracoes.length) return;
-        const correcao = {
-          linhaOriginal: base.linhaOriginal || '',
-          linhasOriginais: Array.isArray(base.linhasOriginais) ? base.linhasOriginais.slice() : [],
-          produtoOriginal: base.produtoBase || base.produto,
-          produto: bloco.produto, loja: bloco.loja, lojaOriginal: base.loja,
-          lojaConfirmada: base.loja !== bloco.loja,
-          categoriaAlterada: base.botao !== categoria,
-          botao: categoria, slurl: bloco.slurl,
-          slurlAlterada: base.slurl !== bloco.slurl,
-          info: bloco.info, indiceAtual: i, alteracoes: alteracoes
-        };
-        const key = chaveCorrecao_(correcao);
-        if (!vistos.has(key)) { vistos.add(key); resultado.push(correcao); }
-      });
-      return resultado;
-    }
-    function renderizarCorrecoesParaAprender_() {
-      const list = document.getElementById('learnCorrectionsList');
-      if (!list) return;
-      list.replaceChildren();
-      correctionsToLearn.forEach(correcao => {
-        const card = document.createElement('div');
-        card.className = 'ignored-card';
-        const product = document.createElement('div');
-        product.className = 'ignored-product';
-        product.textContent = correcao.produtoOriginal;
-        const meta = document.createElement('div');
-        meta.className = 'learn-correction-line';
-        meta.textContent = correcao.alteracoes.join(' • ');
-        card.append(product, meta);
-        list.appendChild(card);
+    function ouvirEditor_(){
+      const out=document.getElementById('outputList');
+      out.addEventListener('input',()=>{
+        try {const atual=lerBlocos_(out.value);if(atual.length)rastrear_(atual);}
+        catch (_) { /* um campo pode estar incompleto enquanto se digita */ }
       });
     }
-    function marcarCorrecoesComoTratadas_() {
-      correctionsToLearn.forEach(correcao => handledCorrectionKeys.add(chaveCorrecao_(correcao)));
+    function identificarEdicao_(origem,b){
+      if(!origem||!origem.meta)return null;
+      const a=origem.base, meta=origem.meta, alteracoes=[];
+      const nomes={botao:'Botão',produto:'Produto',loja:'Loja',slurl:'SLURL',info:'INFO'};
+      for(const k in nomes)if(a[k]!==b[k])alteracoes.push(nomes[k]+' → '+(b[k]||'vazio'));
+      if(!alteracoes.length)return null;
+      return {linhasOriginais:meta.linhasOriginais,versoes:meta.versoes,produtoOriginal:meta.produtoBase,
+        ...b,produtoAlterado:a.produto!==b.produto,lojaConfirmada:a.loja!==b.loja,
+        categoriaAlterada:a.botao!==b.botao,slurlAlterada:a.slurl!==b.slurl,
+        infoAlterada:a.info!==b.info,alteracoes:alteracoes};
     }
-    function cancelarAprendizadoCorrecoes() {
-      marcarCorrecoesComoTratadas_();
-      correctionsToLearn = [];
+    async function gerarNotecard(){
+      const input=document.getElementById('inputList'),out=document.getElementById('outputList');
+      if(!input.value.trim())return alerta(t('errEmptyInp'));
+      if(gerando_||savingCorrectionsNow)return;
+      if(out.value!==ultimoTexto_ && out.value.trim() && !await confirmarNoSite_('Substituir as edições não salvas? Para memorizá-las, cancele e clique em Atualizar Ordem.'))return;
+      const btn=document.getElementById('genBtnText');
+      btn.innerText=t('statusGen');gerando_=true;out.readOnly=true;input.readOnly=true;
+      try{
+        const res=await callApi('processarLista',{textoBruto:input.value});
+        if(!res||res.perfil!==activeProfileID||!Array.isArray(res.ordem))throw new Error('PROFILE_SESSION_REQUIRED');
+        const blocos=lerBlocos_(res.texto);
+        if(blocos.length!==res.itensMeta.length)throw new Error('SHOK: Lista sem identificação. Verifique a implantação.');
+        STYLECARD_ORDER=res.ordem;
+        definirSaida_(blocos,res.itensMeta);
+        ignoredItems=res.ignorados||[];
+        atualizarContadorIgnorados_();
+        mostrarResumoProcessamento_(res.relatorio,blocos.length?{}:{titulo:'Todos os itens foram ignorados',intro:'Veja os motivos em Itens ignorados.'});
+      }catch(error){alerta(traduzirErroApi(error));}
+      finally{btn.innerText='Stylecard →';gerando_=false;out.readOnly=false;input.readOnly=false;}
+    }
+    async function reorganizar(){
+      if(savingCorrectionsNow||gerando_)return;
+      const out=document.getElementById('outputList');
+      if(!out.value.trim())return alerta(t('errNoGen'));
+      let blocos;
+      try{blocos=lerBlocos_(out.value);}catch(e){return alerta(e.message);}
+      if(!blocos.length)return alerta(t('errNoGen'));
+      if(!originais_.length){out.value=montarTexto_(blocos.sort((a,b)=>indiceCategoria_(a.botao)-indiceCategoria_(b.botao)));return alerta('Ordem atualizada. Para memorizar, gere o notecard pela lista original do avatar.');}
+      rastrear_(blocos);
+      const dados=trilha_.map(({origem,atual})=>({b:{...atual},meta:origem&&origem.meta,c:identificarEdicao_(origem,atual)}));
+      const semVinculo=dados.filter(d=>!d.meta);
+      if(semVinculo.length){
+        return alerta('Não foi possível identificar com segurança '+semVinculo.length+' bloco(s). Mantenha o nome original ao mover blocos. Renomeie cada produto no próprio campo. Nada foi gravado.');
+      }
+      const correcoes=dados.map(d=>d.c).filter(Boolean);
+      const perfil=activeProfileID;
+      savingCorrectionsNow=true;out.readOnly=true;
+      try{
+        let resposta={preferencias:[],lojas:[],avisos:[]};
+        if(correcoes.length){
+          resposta=await callApi('registrarPreferenciasEdicao',{correcoes:correcoes});
+          if(!resposta||resposta.perfil!==perfil||resposta.salvas!==correcoes.length)throw new Error('SHOK: A gravação não foi confirmada. Confira a base.');
+        }
+        const porLinha=new Map(resposta.preferencias.map(p=>[p.linhaOriginal,p]));
+        const saida=[];
+        for(const d of dados){
+          const b=d.b;
+          const p=d.meta&&porLinha.get(d.meta.linhaOriginal);
+          if(p){
+            d.meta={...d.meta,versoes:p.versoes};
+            b.loja=p.loja;b.botao=p.botao;b.slurl=p.slurl;
+          }
+          if(['NO','IGNORE'].includes(b.botao)){
+            ignoredItems.push({item:b.produto,motivo:b.botao==='NO'?'REGRA_NO':'IGNORE_PERFIL'});
+          }else saida.push(d);
+        }
+        saida.sort((a,b)=>indiceCategoria_(a.b.botao)-indiceCategoria_(b.b.botao));
+        atualizarContadorIgnorados_();
+        definirSaida_(saida.map(d=>d.b),saida.map(d=>d.meta));
+        if(correcoes.length)mostrarResumoProcessamento_({regrasAprendidas:correcoes,lojasSalvas:resposta.lojas,avisos:resposta.avisos},
+          {titulo:'Correções memorizadas',intro:resposta.salvas+' edição(ões) salvas no perfil '+profileConfigs[perfil].name+'.',
+            mostrarEstatisticas:false,incluirIgnorados:false});
+      }catch(error){alerta(traduzirErroApi(error));}
+      finally{savingCorrectionsNow=false;out.readOnly=false;}
+    }
+    // Reutiliza o diálogo existente, inclusive dentro do iframe do Apps Script.
+    let respostaPendente_=null;
+    function confirmarNoSite_(texto){
+      if(respostaPendente_)return Promise.resolve(false);
+      return new Promise(resolve=>{
+        respostaPendente_=resolve;
+        const dialog=document.getElementById('modalLearnCorrections');
+        dialog.querySelector('h3').textContent='Confirmar alteração';
+        dialog.querySelector('p').textContent=texto;
+        document.getElementById('learnCorrectionsList').replaceChildren();
+        document.getElementById('saveCorrectionsBtn').textContent='Confirmar';
+        abrirModal('modalLearnCorrections');
+      });
+    }
+    function responderModal_(valor){
       fecharModal('modalLearnCorrections');
+      const done=respostaPendente_;respostaPendente_=null;
+      if(done)done(valor);
     }
-    function aplicarPreferenciasResolvidasNoNotecard_(preferencias, lojasAtualizadas = []) {
-      if (!Array.isArray(preferencias) || !preferencias.length) return;
-      const porLinha = new Map(), porProduto = new Map();
-      preferencias.forEach(p => {
-        if (!p) return;
-        if (p.linhaOriginal) porLinha.set(normalizarChaveProduto_(p.linhaOriginal), p);
-        porProduto.set(normalizarChaveProduto_(p.produto), p);
-      });
-      const landmarksCorrigidas = new Map();
-      (Array.isArray(lojasAtualizadas) ? lojasAtualizadas : []).forEach(loja => {
-        if (loja && loja.status === 'ATUALIZADA' && loja.slurl)
-          landmarksCorrigidas.set(String(loja.loja || '').toUpperCase(), String(loja.slurl));
-      });
-      const output = document.getElementById('outputList');
-      const blocos = extrairBlocosNotecard_(output.value);
-      blocos.forEach((b, i) => {
-        const meta = ultimaAssociacaoOrdenada[i];
-        const p = (meta && meta.linhaOriginal && porLinha.get(normalizarChaveProduto_(meta.linhaOriginal)))
-          || porProduto.get(normalizarChaveProduto_(b.produto));
-        if (p) {
-          b.texto = b.texto.replace(/^STORE:[ \t]*[^\r\n]*$/mi, 'STORE: ' + p.loja)
-            .replace(/^SLURL:[ \t]*[^\r\n]*$/mi, 'SLURL: ' + p.slurl);
+    function cancelarAprendizadoCorrecoes(){responderModal_(false);}
+    function confirmarAprendizadoCorrecoes(){responderModal_(true);}
+    function prepararExportacao_(){
+      if(gerando_||savingCorrectionsNow){alerta('Aguarde o processamento.');return false;}
+      const out=document.getElementById('outputList');
+      try{
+        const blocos=lerBlocos_(out.value);
+        if(!blocos.length){alerta(t('errNoDown'));return false;}
+        if(blocos.some(b=>['IGNORE','NO'].includes(b.botao)||/\s\|\s/.test(b.loja))){
+          alerta('Clique em Atualizar Ordem antes de exportar para aplicar as remoções ou os apelidos.');return false;
         }
-        const lojaFinal = p ? p.loja : b.loja;
-        const linkFinal = p ? p.slurl : b.slurl;
-        const linkNovo = landmarksCorrigidas.get(String(lojaFinal || '').toUpperCase());
-        // O endereco corrigido manualmente da loja tem prioridade, inclusive Marketplace.
-        if (linkNovo) {
-          b.texto = b.texto.replace(/^SLURL:[ \t]*[^\r\n]*$/mi, 'SLURL: ' + linkNovo);
-        }
-      });
-      output.value = blocos.map(b => b.texto).join('');
+        out.value=montarTexto_(blocos);
+        return true;
+      }catch(e){alerta(e.message);return false;}
     }
-    async function confirmarAprendizadoCorrecoes() {
-      if (savingCorrectionsNow) return;
-      if (!correctionsToLearn.length) {
-        fecharModal('modalLearnCorrections');
-        return;
-      }
-      savingCorrectionsNow = true;
-      const btn = document.getElementById('saveCorrectionsBtn');
-      btn.disabled = true;
-      btn.textContent = t('learnCorrectionSaving');
-      try {
-        const aprendidas = correctionsToLearn.map(correcao => ({
-          produtoOriginal: correcao.produtoOriginal,
-          produto: correcao.produto,
-          alteracoes: correcao.alteracoes.slice()
-        }));
-        const res = await callApi('registrarPreferenciasEdicao', {
-          correcoes: correctionsToLearn
-        });
-        const salvas = Number(res && res.salvas || 0);
-        if (salvas <= 0) throw new Error('NO_CORRECTIONS_SAVED');
-        marcarCorrecoesComoTratadas_();
-        aplicarPreferenciasResolvidasNoNotecard_(
-          Array.isArray(res && res.preferencias) ? res.preferencias : [],
-          Array.isArray(res && res.lojas) ? res.lojas : []
-        );
-        const novasBases = extrairBlocosNotecard_(document.getElementById('outputList').value);
-        generatedBaselineBlocks = novasBases.map((b,i) => ({ ...b,
-          linhaOriginal: ultimaAssociacaoOrdenada[i] ? ultimaAssociacaoOrdenada[i].linhaOriginal : '',
-          linhasOriginais: ultimaAssociacaoOrdenada[i] && Array.isArray(ultimaAssociacaoOrdenada[i].linhasOriginais)
-            ? ultimaAssociacaoOrdenada[i].linhasOriginais.slice() : [],
-          produtoBase: ultimaAssociacaoOrdenada[i] ? ultimaAssociacaoOrdenada[i].produtoBase : b.produto
-        }));
-        handledCorrectionKeys = new Set();
-        correctionsToLearn = [];
-        pendingUnwrittenCorrections = [];
-        fecharModal('modalLearnCorrections');
-        mostrarResumoProcessamento_({
-          regrasAprendidas: aprendidas.slice(0, salvas),
-          lojasSalvas: Array.isArray(res && res.lojas) ? res.lojas : []
-        }, {
-          titulo: 'Correções memorizadas',
-          intro: salvas + ' correção(ões) foram salvas e serão reaplicadas em produtos equivalentes.',
-          mostrarEstatisticas: false,
-          incluirIgnorados: false
-        });
-      } catch (error) {
-        alerta(traduzirErroApi(error));
-      } finally {
-        savingCorrectionsNow = false;
-        btn.disabled = false;
-        btn.textContent = t('learnCorrectionYes');
-      }
-    }
+
     function adicionarStatResumo_(container, valor, rotulo) {
       const stat = document.createElement('div');
       stat.className = 'processing-summary-stat';
@@ -6267,7 +6197,6 @@ body.tour-active {
     function mostrarResumoProcessamento_(relatorio, opcoes = {}) {
       const resumo = relatorio || {};
       lastProcessingSummary = resumo;
-      pendingLearningAfterSummary = opcoes.abrirAprendizado === true;
 
       const stats = document.getElementById('processingSummaryStats');
       const overview = document.getElementById('processingSummaryOverview');
@@ -6295,6 +6224,7 @@ body.tour-active {
         adicionarStatResumo_(stats, duplicadosRemovidos, 'repetições removidas');
       }
 
+      adicionarSecaoResumo_(sections, 'Para conferir', resumo.avisos || []);
       adicionarUnificacoesResumo_(sections, unificacoes);
       adicionarSecaoResumo_(sections, 'Duplicidades consolidadas', duplicados.map(item =>
         item.produto + ' — ' + Number(item.removidos || 0) + ' ocorrência(s) consolidada(s). ' + (item.detalhe || '')
@@ -6341,26 +6271,20 @@ body.tour-active {
     }
     function fecharResumoProcessamento_() {
       fecharModal('modalProcessingSummary');
-      if (!pendingLearningAfterSummary || !correctionsToLearn.length) {
-        pendingLearningAfterSummary = false;
-        return;
-      }
-      pendingLearningAfterSummary = false;
-      renderizarCorrecoesParaAprender_();
-      abrirModal('modalLearnCorrections');
     }
     function traduzirErroApi(error) {
       const code = error && error.message ? error.message : "";
+      if(code.startsWith('SHOK: '))return code.slice(6);
       if (["INVALID_CREDENTIALS", "ADMIN_REQUIRED"].includes(code)) return t('errPass');
       if (code === 'ADMIN_PASSWORD_NOT_CONFIGURED') return 'Configure ADMIN_PASSWORD nas Propriedades do Apps Script.';
-      if (code === 'PROFILE_SESSION_REQUIRED') return 'Sessão não reconhecida pela API. Recarregue o site e selecione o perfil novamente. Se continuar, confira se Code.gs e Index.html foram publicados na mesma implantação.';
+      if (code === 'PROFILE_SESSION_REQUIRED') return 'Sessão expirada. Copie as edições antes de recarregar o site e entrar novamente.';
       if (code === 'PROFILE_LOGIN_RESPONSE_INVALID') return 'A API respondeu em um formato de login inesperado. Publique novamente a versão completa de Code.gs e Index.html na mesma implantação.';
       if (/shokGateway/i.test(code) || code === 'GOOGLE_SCRIPT_REQUEST_FAILED') return 'A implantação ainda não está usando o Code.gs novo. Salve os dois arquivos, vá em Gerenciar implantações e publique uma Nova versão.';
       if (code === 'PRODUCT_LINK_NOT_LANDMARK') return 'Links do Marketplace são aceitos como endereço da loja.';
       if (code === 'INVALID_SLURL' || code === 'INVALID_LANDMARK') return 'Informe um link válido para a loja (Second Life, Marketplace ou URL personalizada).';
       if (code === 'INVALID_STORE_NAME') return 'Nome de loja inválido ou longo demais. Revise a correção.';
       if (code === 'INVALID_CATEGORY') return 'Categoria inválida. Use letras, números, espaços, /, + ou & (até 42 caracteres).';
-      if (code === "DISCORD_WEBHOOK_NOT_CONFIGURED") return "A webhook do Discord ainda não foi configurada nas Propriedades do Google Apps Script.";
+      if(code==='DISCORD_WEBHOOK_NOT_CONFIGURED')return 'Configure DISCORD_WEBHOOK_URL_'+activeProfileID+' nas propriedades do script.';
       if (code === "INVALID_GYAZO_URL") return "Informe um link válido do Gyazo.";
       if (code === "DISCORD_PERMISSION_REQUIRED") return "O Google Apps Script precisa ser autorizado para conectar ao Discord. Execute a função autorizarConexaoDiscord no editor do Apps Script.";
       if (code === "DISCORD_FETCH_ERROR") return "O Google Apps Script não conseguiu alcançar o Discord. Verifique o registro de execução do Apps Script.";
@@ -6372,38 +6296,105 @@ body.tour-active {
         : "Não foi possível conectar ao banco de dados. Verifique a implantação do Google Apps Script.";
     }
     function stringToColor(s){ if(!s) return '#555'; let h=0; for(let i=0;i<s.length;i++) h=s.charCodeAt(i)+((h<<5)-h); return `hsl(${Math.abs(h)%360},70%,80%)`; }
-    function abrirModal(id){ document.getElementById(id).style.display='flex'; } function fecharModal(id){ document.getElementById(id).style.display='none'; } function msg(m){ document.getElementById('successMsg').innerHTML=m; abrirModal('modalSuccess'); } function alerta(m){ document.getElementById('alertMsg').innerHTML=m; abrirModal('modalAlert'); }
+    function abrirModal(id){ document.getElementById(id).style.display='flex'; } function fecharModal(id){
+      document.getElementById(id).style.display='none';
+      if(id==='modalAdminSettings'){adminPasswordMemory='';document.getElementById('configProfilePass').value='';}
+      if(id==='modalEdit')storeActionPasswordMemory='';
+    } function msg(m){ document.getElementById('successMsg').textContent=m; abrirModal('modalSuccess'); } function alerta(m){ document.getElementById('alertMsg').textContent=m; abrirModal('modalAlert'); }
 
-    async function abrirPaginaAdicionarLoja(){
-      mostrarPaginaSistema_('addStorePage', 'addStoreNavBtn');
-      const select = document.getElementById('tagSelect');
-      select.replaceChildren(new Option("Carregando...", ""));
-      try {
-        const lojas = await callApi('getLojas');
-        const tags = [...new Set(lojas.map(i => i.tag).filter(Boolean))].sort();
-        select.replaceChildren(new Option(t('tagMixed'), ""));
-        tags.forEach(tag => select.add(new Option(tag, tag)));
-      } catch (error) {
-        select.replaceChildren(new Option("Erro", ""));
-        alerta(traduzirErroApi(error));
-      }
+    // O seletor existente também permite administrar a memória sem abrir a planilha.
+    const modos_={
+      produtos:['Produtos salvos','Um bloco por produto','ORIGINAL + 5 CAMPOS','Mantenha ORIGINAL. Edite os campos abaixo. Campo vazio usa o valor automático.','Apague um bloco para esquecer o produto. Em SLURL, use um traço para deixar o link vazio.'],
+      ignorados:['Itens ignorados','Uma linha por item','NO => ITEM ORIGINAL','Apague a linha para voltar a exibir o item. Você também pode incluir uma linha com IGNORE => item.','NO e IGNORE atuam só neste perfil. Filtros automáticos ficam no editor de regras.'],
+      apelidos:['Apelidos de lojas','Mantenha o nome à esquerda','LOJA => NOME 1 | NOME 2','Acrescente as variações depois da seta. Separe os apelidos com | e mantenha uma linha por loja.','Exemplo: TOP1SALON => T1S | T1S-. Para remover os apelidos, deixe o lado direito vazio.'],
+      regras:['Regras e ordem','Uma regra por linha','10 => CONTEM => eyes => EYES','Números menores vêm antes. Use INICIO, CONTEM ou EXATO. Separe alternativas com |.','Use 10 => ORDEM => HEAD para ordenar e 10 => MARCA => T1S => TOP1SALON para ligar uma marca à loja.']
+    };
+    let editorMem_=null,alterandoModo_=false,modeloLoja_=null;
+    function camposLoja_(){
+      const bloco=document.getElementById('addStorePage');
+      return ['.store-form-label','.store-form-title','.store-format-card code','.store-format-card p',
+        '.store-format-card:last-child p','.store-format-card:last-child small','.store-add-actionbar span','#saveBtn'].map(s=>bloco.querySelector(s));
     }
-
+    function exibirModo_(modo){
+      const campos=camposLoja_(),input=document.getElementById('fastInput');
+      if(!modeloLoja_)modeloLoja_={textos:campos.map(e=>e.textContent),ph:input.placeholder};
+      const m=modos_[modo], dados=m?['MEMÓRIA / '+profileConfigs[activeProfileID].name.toUpperCase(),m[0],m[2],m[3],m[4],
+        m[1].toUpperCase(),'Somente o perfil '+profileConfigs[activeProfileID].name+' será alterado.','Salvar alterações']:modeloLoja_.textos;
+      campos.forEach((el,i)=>el.textContent=dados[i]);
+      input.placeholder=m?(modo==='produtos'?'ORIGINAL: linha do inventário\nBUTTON NAME: \nPRODUCT NAME: \nSTORE: \nSLURL: \nINFO: ':m[2]):modeloLoja_.ph;
+    }
+    function podeTrocarModo_(){
+      const entrada=document.getElementById('fastInput');
+      return entrada.value===(editorMem_?editorMem_.texto:'')||confirmarNoSite_('Descartar o texto ainda não salvo neste editor?');
+    }
+    async function selecionarModoMem_(){
+      const select=document.getElementById('tagSelect'),input=document.getElementById('fastInput'),btn=document.getElementById('saveBtn');
+      const anterior=editorMem_?'@mem:'+editorMem_.modo:'';
+      const modo=select.value.startsWith('@mem:')?select.value.slice(5):'';
+      if(!modo&&!editorMem_)return;
+      if(!await podeTrocarModo_()){select.value=anterior;return;}
+      if(alterandoModo_)return;
+      alterandoModo_=true;select.disabled=btn.disabled=input.readOnly=true;
+      try{
+        const data=modo?await callApi('lerMemoria',{modo}):null;
+        if(data&&data.perfil!==activeProfileID)throw new Error('PROFILE_SESSION_REQUIRED');
+        editorMem_=data?{...data,modo}:null;
+        input.value=data?data.texto:'';
+        exibirModo_(modo);
+        input.scrollTop=0;
+      }catch(e){select.value=anterior;alerta(traduzirErroApi(e));}
+      finally{alterandoModo_=false;select.disabled=btn.disabled=input.readOnly=false;}
+    }
+    async function abrirPaginaAdicionarLoja(){
+      mostrarPaginaSistema_('addStorePage','addStoreNavBtn');
+      if(alterandoModo_)return;
+      const select=document.getElementById('tagSelect'),atual=select.value;
+      if(editorMem_&&!await podeTrocarModo_()){select.value=atual;return;}
+      if(editorMem_){editorMem_=null;document.getElementById('fastInput').value='';}
+      exibirModo_('');
+      select.onchange=selecionarModoMem_;
+      select.replaceChildren(new Option(t('tagMixed'),''));
+      const grupo=document.createElement('optgroup');grupo.label='Editar a memória deste perfil';
+      Object.entries(modos_).forEach(([k,m])=>grupo.append(new Option(m[0],'@mem:'+k)));
+      select.append(grupo);
+      select.disabled=true;
+      try{
+        const lojas=await callApi('getLojas');
+        const tags=[...new Set(lojas.map(i=>i.tag).filter(Boolean))].sort();
+        const tagGrupo=document.createElement('optgroup');tagGrupo.label='Categoria para novas lojas';
+        tags.filter(x=>!x.startsWith('@mem:')).forEach(tag=>tagGrupo.append(new Option(tag,tag)));
+        select.append(tagGrupo);
+        if(tags.includes(atual)&&!atual.startsWith('@mem:'))select.value=atual;
+      }catch(e){alerta(traduzirErroApi(e));}finally{select.disabled=false;}
+    }
     async function salvarLoja(){
-      const val = document.getElementById('fastInput').value;
-      const tag = document.getElementById('tagSelect').value;
-      if(!val.trim()) return alerta(t('errFormat'));
-      const btn = document.getElementById('saveBtn');
-      btn.innerHTML = "<span class='loader'></span>";
-      try {
-        const res = await callApi('adicionarLoja', { texto: val, tag: tag });
-        msg(t('msgSaved').replace('{n}', res));
-        document.getElementById('fastInput').value = '';
-        abrirPaginaLojas();
-      } catch (error) {
-        alerta(traduzirErroApi(error));
-      } finally {
-        btn.innerText = t('btnSave');
+      if(alterandoModo_)return;
+      const input=document.getElementById('fastInput'),select=document.getElementById('tagSelect'),btn=document.getElementById('saveBtn');
+      const val=input.value,tag=select.value;
+      if(!editorMem_&&!val.trim())return alerta(t('errFormat'));
+      if(!editorMem_&&tag.startsWith('@mem:'))return;
+      alterandoModo_=true;select.disabled=btn.disabled=input.readOnly=true;
+      btn.innerHTML="<span class='loader'></span>";
+      try{
+        if(editorMem_){
+          const {modo,revisao}=editorMem_;
+          const pedido={modo,revisao,texto:val};
+          let res=await callApi('salvarMemoria',pedido);
+          if(res.pendente){
+            if(!await confirmarNoSite_('Remover '+res.pendente+' registro(s) de '+modos_[modo][0]+' deste perfil?'))return;
+            res=await callApi('salvarMemoria',{...pedido,confirmarRemocao:true});
+          }
+          if(res.perfil!==activeProfileID||res.pendente)throw new Error('PROFILE_SESSION_REQUIRED');
+          editorMem_=null;input.value='';select.value='';exibirModo_('');
+          msg('Memória de '+profileConfigs[activeProfileID].name+' atualizada. Gere novamente para ver as mudanças.');
+        }else{
+          const res=await callApi('adicionarLoja',{texto:val,tag});
+          msg(t('msgSaved').replace('{n}',res));input.value='';abrirPaginaLojas();
+        }
+      }catch(error){alerta(traduzirErroApi(error));}
+      finally{
+        alterandoModo_=false;select.disabled=btn.disabled=input.readOnly=false;
+        btn.innerText=editorMem_?'Salvar alterações':t('btnSave');
       }
     }
 
@@ -6411,7 +6402,8 @@ body.tour-active {
       const card = document.createElement("button");
       card.type = "button";
       card.className = "store-card";
-      card.dataset.name = [item.loja, item.tag, item.slurl].filter(Boolean).join(" ").toUpperCase();
+      const chave=[item.loja,item.apelidos,item.tag,item.slurl].filter(Boolean).join(' ').toUpperCase();
+      card.dataset.name=chave+' '+chave.replace(/[^\p{L}\p{N}]/gu,'');
       card.dataset.storeIndex = String(index);
       card.setAttribute("aria-label", "Selecionar " + item.loja);
 
@@ -6490,7 +6482,7 @@ body.tour-active {
     function abrirSlurlLojaSelecionada_() {
       const item = lojasRegistradas[lojaSelecionadaIndex];
       const slurl = String(item && item.slurl || "").trim();
-      if (!/^https?:\/\//i.test(slurl)) {
+      if (!/^(?:https?|secondlife|hop):\/\//i.test(slurl)) {
         alerta("Esta loja não possui uma SLURL válida cadastrada.");
         return;
       }
@@ -6542,7 +6534,14 @@ body.tour-active {
       }
     }
 
-    function abrirEdit(n,s,tg){ editando=n; document.getElementById('editName').innerText=n; document.getElementById('editSlurl').value=s; document.getElementById('editTag').value=tg; abrirModal('modalEdit'); }
+    function abrirEdit(n,s,tg){
+      editando=n;
+      const nome=document.getElementById('editName');
+      nome.innerText=n; nome.contentEditable='plaintext-only';
+      nome.title='Clique para corrigir o nome da loja';
+      nome.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();document.getElementById('editSlurl').focus();}};
+      document.getElementById('titleEdit').textContent='Editar nome, SLURL e tag';
+       document.getElementById('editSlurl').value=s; document.getElementById('editTag').value=tg; abrirModal('modalEdit'); }
 
     async function salvarEdicao(){
       const btn = document.getElementById('saveEditBtn');
@@ -6550,6 +6549,7 @@ body.tour-active {
       try {
         const res = await callApi('atualizarLoja', {
           nomeLoja: editando,
+          novoNome: document.getElementById('editName').textContent.trim(),
           novaSlurl: document.getElementById('editSlurl').value,
           novaTag: document.getElementById('editTag').value,
           senha: storeActionPasswordMemory
@@ -6567,8 +6567,8 @@ body.tour-active {
     }
 
     function solicitarSenhaAcaoLoja_(action) {
-      const item = lojasRegistradas[lojaSelecionadaIndex];
-      if ((action === 'edit' || action === 'delete') && !item) return;
+      const item = lojasRegistradas[lojaSelecionadaIndex] || {loja:''};
+      if ((action === 'edit' || action === 'delete') && !item.loja) return;
 
       const textos = {
         edit: {
@@ -6581,7 +6581,7 @@ body.tour-active {
         },
         wipe: {
           title: 'Apagar todas as lojas',
-          desc: 'Esta ação removerá todo o catálogo. Digite a senha para continuar.'
+          desc: 'Esta ação remove as lojas e seus apelidos apenas neste perfil. Digite a senha para continuar.'
         }
       };
 
@@ -6635,7 +6635,7 @@ body.tour-active {
     }
 
     async function apagarLoja(n, senha){
-      if(!confirm(t('askDel').replace('{n}', n))) return;
+      if(!await confirmarNoSite_(t('askDel').replace('{n}', n))) return;
       try {
         const res = await callApi('deletarLoja', { nomeLoja: n, senha: senha });
         if(res !== "SUCCESS") throw new Error(res || "DELETE_ERROR");
@@ -6657,81 +6657,8 @@ body.tour-active {
       abrirPaginaLojas();
     }
 
-    async function gerarNotecard(){ 
-      const entrada = document.getElementById('inputList').value;
-      if(!entrada.trim()) return alerta(t('errEmptyInp'));
-      if (savingCorrectionsNow) return alerta('Uma gravação ainda está em andamento. Confira o resultado antes de iniciar outra lista.');
-      if (pendingUnwrittenCorrections.length) {
-        correctionsToLearn = pendingUnwrittenCorrections.slice();
-        await confirmarAprendizadoCorrecoes();
-        if (pendingUnwrittenCorrections.length) return; // nao descartar aprendizado nao salvo
-      }
-      const btn = document.getElementById('genBtnText');
-      btn.innerText = t('statusGen');
-      ignoredItems = [];
-      capturarIndefinidosGerados_('');
-      atualizarContadorIgnorados_();
-      try {
-        const res = await callApi('processarLista', { textoBruto: entrada });
-        ignoredItems = Array.isArray(res && res.ignorados) ? res.ignorados : [];
-        atualizarContadorIgnorados_();
-        const textoGerado = res && res.texto
-          ? res.texto
-          : "ERRO: O SISTEMA NÃO CONSEGUIU PROCESSAR A RESPOSTA.";
-        document.getElementById('outputList').value = textoGerado;
-        capturarIndefinidosGerados_(res && res.texto ? res.texto : '', Array.isArray(res && res.itensMeta) ? res.itensMeta : []);
-        mostrarResumoProcessamento_(res && res.relatorio ? res.relatorio : {
-          itensRecebidos: entrada.split('\n').filter(Boolean).length,
-          itensGerados: generatedBaselineBlocks.length,
-          unificacoes: [],
-          duplicados: [],
-          regrasAplicadas: [],
-          memoriaAplicada: [],
-          ignorados: ignoredItems.length
-        });
-      } catch (error) {
-        alerta(traduzirErroApi(error));
-      } finally {
-        btn.innerText = 'Stylecard →';
-      }
-    }
-
-    function reorganizar() {
-      if (savingCorrectionsNow) return alerta('As correções ainda estão sendo salvas. Aguarde a confirmação antes de atualizar novamente.');
-      const txt = document.getElementById('outputList').value;
-      if (!txt) return alerta(t('errNoGen'));
-
-      const blocosAntesDaOrdem = extrairBlocosNotecard_(txt);
-      const assoc = mapearBlocosAOriginais_(blocosAntesDaOrdem);
-      const todasAsCorrecoes = detectarCorrecoesMemorizaveis_(blocosAntesDaOrdem, assoc);
-      const novasCorrecoes = todasAsCorrecoes.filter(correcao =>
-        !handledCorrectionKeys.has(chaveCorrecao_(correcao))
-      );
-      const pendentes = [...pendingUnwrittenCorrections, ...novasCorrecoes];
-      correctionsToLearn = Array.from(new Map(pendentes.map(c => [chaveCorrecao_(c), c])).values());
-      pendingUnwrittenCorrections = correctionsToLearn.slice();
-      const blocosRemovidos = blocosAntesDaOrdem.filter(bloco => bloco.botao === 'NO' || bloco.botao === 'IGNORE');
-      blocosRemovidos.forEach(bloco => {
-        const existe = ignoredItems.some(item =>
-          item.item === bloco.produto && item.motivo === (bloco.botao === 'IGNORE' ? 'IGNORE_GLOBAL' : 'REGRA_NO')
-        );
-        if (!existe) ignoredItems.push({ item: bloco.produto, motivo: bloco.botao === 'IGNORE' ? 'IGNORE_GLOBAL' : 'REGRA_NO' });
-      });
-      atualizarContadorIgnorados_();
-
-      const blocos = blocosAntesDaOrdem.map((bloco,i) => ({ ...bloco, base: assoc[i] }))
-        .filter(b => b.botao !== 'NO' && b.botao !== 'IGNORE');
-      blocos.sort((a,b) => indiceCategoria_(a.botao) - indiceCategoria_(b.botao));
-      ultimaAssociacaoOrdenada = blocos.map(b => ({
-        linhaOriginal: b.base && b.base.linhaOriginal || '',
-        linhasOriginais: b.base && Array.isArray(b.base.linhasOriginais) ? b.base.linhasOriginais.slice() : [],
-        produtoBase: b.base && b.base.produtoBase || b.produto
-      }));
-      document.getElementById('outputList').value = blocos.map(b => b.texto).join('');
-      // Sem clique extra: Atualizar Ordem grava automaticamente as edicoes na memoria.
-      if (correctionsToLearn.length) confirmarAprendizadoCorrecoes();
-    }
     function verificarDownload(destino = 'download') {
+      if(!prepararExportacao_())return;
       const txt = document.getElementById('outputList').value;
       if (!txt) return alerta(t('errNoDown'));
       destinoDownloadNotecard_ = destino === 'finalizar' ? 'finalizar' : 'download';
@@ -6777,8 +6704,8 @@ body.tour-active {
     async function downloadDatabase(){
       try {
         const lojas = await callApi('getLojas');
-        const texto = lojas.map(i => `${i.loja} = ${i.slurl}${i.tag ? ' = ' + i.tag : ''}`).join('\n');
-        baixarTexto_(texto, 'BACKUP_LOJAS.txt');
+        const texto=lojas.map(i=>[i.loja,i.slurl,i.tag,i.apelidos].join('\t')).join('\n');
+        baixarTexto_(texto,'BACKUP_LOJAS_'+activeProfileID+'.txt');
       } catch (error) {
         alerta(traduzirErroApi(error));
       }
@@ -6790,7 +6717,8 @@ body.tour-active {
       const visibleCards = [];
       let visible = 0;
       document.querySelectorAll('#storeGrid .store-card').forEach(card => {
-        const match = card.dataset.name.includes(input);
+        const simples=input.replace(/[^\p{L}\p{N}]/gu,'');
+        const match=card.dataset.name.includes(input)||!!simples&&card.dataset.name.includes(simples);
         card.hidden = !match;
         if (match) {
           visible++;
